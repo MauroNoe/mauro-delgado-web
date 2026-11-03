@@ -499,3 +499,4 @@ html[lang="en"] .cima-line-mini[data-i18n-en] { display: flex; }
   .lp-videos { grid-template-columns: 1fr; }
   .lp-ics { text-align: left; }
 }
+.lp-cal { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
