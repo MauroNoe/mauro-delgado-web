@@ -44,7 +44,7 @@ async function sendInternalNotification({ from, nombre, email, lang, perfilNombr
 
   const html = `
     <div style="font-family:Arial,sans-serif; max-width:560px; margin:0 auto; color:#1f2937;">
-      <h2 style="color:#0B2545;">Nuevo Termómetro completado</h2>
+      <h2 style="color:#1B2D4F;">Nuevo Termómetro completado</h2>
       <table style="border-collapse:collapse; font-size:14px;">
         ${row("Nombre", nombre)}
         ${row("Email", email)}
@@ -128,21 +128,21 @@ exports.handler = async function (event) {
       <div style="font-family:Arial,sans-serif; max-width:560px; margin:0 auto; color:#1f2937;">
         <p>${t.greeting}</p>
         <p>${t.intro}</p>
-        <h2 style="color:#0B2545; margin-bottom:4px;">${perfilNombre}</h2>
+        <h2 style="color:#1B2D4F; margin-bottom:4px;">${perfilNombre}</h2>
         <p style="color:#4b5563; font-style:italic;">${posicion}</p>
-        <h3 style="color:#B08D57; text-transform:uppercase; font-size:13px; letter-spacing:0.04em; margin-top:28px;">${t.hLuz}</h3>
+        <h3 style="color:#C4922A; text-transform:uppercase; font-size:13px; letter-spacing:0.04em; margin-top:28px;">${t.hLuz}</h3>
         <p>${luz}</p>
-        <h3 style="color:#B08D57; text-transform:uppercase; font-size:13px; letter-spacing:0.04em; margin-top:24px;">${t.hSombra}</h3>
+        <h3 style="color:#C4922A; text-transform:uppercase; font-size:13px; letter-spacing:0.04em; margin-top:24px;">${t.hSombra}</h3>
         <p>${sombra}</p>
-        <h3 style="color:#B08D57; text-transform:uppercase; font-size:13px; letter-spacing:0.04em; margin-top:24px;">${t.hPractica}</h3>
+        <h3 style="color:#C4922A; text-transform:uppercase; font-size:13px; letter-spacing:0.04em; margin-top:24px;">${t.hPractica}</h3>
         <p>${practica}</p>
-        ${impacto ? `<h3 style="color:#0B2545; border-left:3px solid #B08D57; padding-left:10px; margin-top:24px;">${t.hImpacto}</h3><p>${impacto}</p>` : ""}
-        ${crecimiento ? `<h3 style="color:#0B2545; border-left:3px solid #0B2545; padding-left:10px; margin-top:24px;">${t.hCrecimiento}</h3><p>${crecimiento}</p>` : ""}
+        ${impacto ? `<h3 style="color:#1B2D4F; border-left:3px solid #C4922A; padding-left:10px; margin-top:24px;">${t.hImpacto}</h3><p>${impacto}</p>` : ""}
+        ${crecimiento ? `<h3 style="color:#1B2D4F; border-left:3px solid #1B2D4F; padding-left:10px; margin-top:24px;">${t.hCrecimiento}</h3><p>${crecimiento}</p>` : ""}
         <div style="margin-top:32px; padding:20px; background:#F5F3EE; border-radius:6px;">
-          <a href="${siteUrl}/contacto" style="display:inline-block; background:#B08D57; color:#0B2545; font-weight:bold; text-decoration:none; padding:12px 22px; border-radius:4px;">${t.cta}</a>
+          <a href="${siteUrl}/contacto" style="display:inline-block; background:#C4922A; color:#1B2D4F; font-weight:bold; text-decoration:none; padding:12px 22px; border-radius:4px;">${t.cta}</a>
         </div>
         <div style="margin-top:28px; padding-top:16px; border-top:1px solid #e3e2df;">
-          <p style="text-transform:uppercase; font-size:11px; letter-spacing:0.06em; color:#B08D57; margin-bottom:6px;">${t.disclaimerLabel}</p>
+          <p style="text-transform:uppercase; font-size:11px; letter-spacing:0.06em; color:#C4922A; margin-bottom:6px;">${t.disclaimerLabel}</p>
           <p style="color:#6b7280; font-size:12px; line-height:1.6;">${t.disclaimer}</p>
         </div>
         <p style="margin-top:24px; color:#6b7280; font-size:13px;">${t.signature}</p>

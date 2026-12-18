@@ -3,27 +3,27 @@
 
   <line x1="90" y1="70" x2="630" y2="70" stroke="#e3e2df" stroke-width="2"/>
 
-  <circle cx="90" cy="70" r="34" fill="#F5F3EE" stroke="#B08D57" stroke-width="2"/>
-  <text x="90" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#0B2545">1</text>
-  <text x="90" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2545">FORMACIÓN</text>
+  <circle cx="90" cy="70" r="34" fill="#F5F3EE" stroke="#C4922A" stroke-width="2"/>
+  <text x="90" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#1B2D4F">1</text>
+  <text x="90" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2D4F">FORMACIÓN</text>
   <text x="90" y="152" text-anchor="middle" font-size="11" fill="#5b6472">Incertidumbre,</text>
   <text x="90" y="168" text-anchor="middle" font-size="11" fill="#5b6472">necesidad de estructura</text>
 
-  <circle cx="270" cy="70" r="34" fill="#0B2545"/>
+  <circle cx="270" cy="70" r="34" fill="#1B2D4F"/>
   <text x="270" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
-  <text x="270" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2545">TORMENTA</text>
+  <text x="270" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2D4F">TORMENTA</text>
   <text x="270" y="152" text-anchor="middle" font-size="11" fill="#5b6472">Emergen conflicto</text>
   <text x="270" y="168" text-anchor="middle" font-size="11" fill="#5b6472">y diferencias</text>
 
-  <circle cx="450" cy="70" r="34" fill="#0B2545"/>
+  <circle cx="450" cy="70" r="34" fill="#1B2D4F"/>
   <text x="450" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
-  <text x="450" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2545">NORMALIZACIÓN</text>
+  <text x="450" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2D4F">NORMALIZACIÓN</text>
   <text x="450" y="152" text-anchor="middle" font-size="11" fill="#5b6472">Cohesión, confianza,</text>
   <text x="450" y="168" text-anchor="middle" font-size="11" fill="#5b6472">roles asentados</text>
 
-  <circle cx="630" cy="70" r="34" fill="#B08D57"/>
+  <circle cx="630" cy="70" r="34" fill="#C4922A"/>
   <text x="630" y="76" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
-  <text x="630" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#0B2545">DESEMPEÑO</text>
+  <text x="630" y="130" text-anchor="middle" font-size="15" font-weight="700" fill="#1B2D4F">DESEMPEÑO</text>
   <text x="630" y="152" text-anchor="middle" font-size="11" fill="#5b6472">Autonomía real,</text>
   <text x="630" y="168" text-anchor="middle" font-size="11" fill="#5b6472">resultados sostenidos</text>
 
