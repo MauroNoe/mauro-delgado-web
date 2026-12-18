@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brújula de polaridades</title>
+<meta name="claude:search" content="Herramienta guiada en español para reflexionar sobre una polaridad o tensión de liderazgo en siete pasos: comprobar si es una polaridad, nombrar los polos, propósito y miedo, lo positivo y lo negativo de cada polo, señales de alerta y pasos de acción. Termina con un mapa visual en forma de infinito, una autoevaluación y preguntas de coach para profundizar. Inspirada en la metodología Polarity Management de Barry Johnson.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1829);--ink:light-dark(#1B2D4F,#e9edf4);--mute:light-dark(#5a6680,#a3aec2);--navy:light-dark(#1B2D4F,#8fa8d6);--gold:#C4922A;--line:light-dark(#dde2ea,#243453);--soft:light-dark(#f4f6f9,#15223a);--goldsoft:light-dark(#fbf4e6,#2a2414);--navysoft:light-dark(#eaeef5,#18284a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+textarea,input[type=text]{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+textarea::placeholder,input::placeholder{color:var(--mute);opacity:.75}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#1B2D4F;color:#fff}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:20px;flex-wrap:wrap}
+header svg{width:76px;flex:none}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:#cdd6e6;max-width:60ch}
+header .credit{font-size:13px;color:#e8c983;margin-top:6px}
+</style>
+<header>
+ <div class="wrap">
+  <svg viewBox="0 0 200 100" aria-hidden="true"><path d="M100,50 C120,12 178,12 178,50 C178,88 120,88 100,50 C80,12 22,12 22,50 C22,88 80,88 100,50Z" fill="none" stroke="#C4922A" stroke-width="9"/></svg>
+  <div>
+   <h1>Brújula de polaridades</h1>
+   <p>Una guía para reflexionar sobre una tensión que no se resuelve eligiendo un lado, sino gestionando los dos a la vez.</p>
+   <p class="credit">Inspirada en Polarity Management®, de Barry Johnson y Polarity Partnerships.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.steps{border-bottom:1px solid var(--line);background:var(--soft);position:sticky;top:0;z-index:5}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+nav.steps button{flex:none;border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--mute);min-height:40px}
+nav.steps button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+nav.steps button.on{background:#1B2D4F;color:#fff}
+nav.steps button.on b{background:var(--gold);color:#1B2D4F}
+nav.steps button.done b{background:var(--gold);color:#fff}
+</style>
+<nav class="steps" aria-label="Pasos"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding-block:28px 56px}
+.panel{display:none}.panel.on{display:block}
+.panel h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:10px}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.pl{color:var(--navy);font-weight:700}.pr{color:var(--gold);font-weight:700}
+.ref{margin-top:8px;font-size:14px;color:var(--mute);background:var(--soft);border-radius:10px;padding:10px 12px}
+.ref:empty{display:none}
+.ref ul{margin:4px 0 0;padding-left:18px}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:#1B2D4F;color:#fff;border-color:#1B2D4F}
+.link{border:0;background:none;color:var(--gold);font-weight:600;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:500}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.opts input{accent-color:#C4922A}
+.verdict{padding:16px 18px;border-radius:12px;background:var(--navysoft);margin-top:8px}
+.verdict:empty{display:none}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<main class="wrap">
+
+<section class="panel" data-step="0">
+ <h2>¿Es una polaridad?</h2>
+ <p class="lead">Antes de empezar, comprueba si tienes delante un problema que se resuelve o una polaridad: dos polos que se necesitan y que conviene gestionar con el tiempo.</p>
+ <div id="checks"></div>
+ <div class="verdict" id="verdict" aria-live="polite"></div>
+</section>
+
+<section class="panel" data-step="1">
+ <h2>Tu polaridad</h2>
+ <p class="lead">Nombra los dos polos con palabras neutras, unidos por “Y”. Si uno suena peor que el otro, probablemente ya has tomado partido.</p>
+ <div class="two">
+  <div class="field"><label for="left">Polo izquierdo</label><input type="text" id="left" data-k="left" placeholder="p. ej. Estabilidad"></div>
+  <div class="field"><label for="right">Polo derecho</label><input type="text" id="right" data-k="right" placeholder="p. ej. Cambio"></div>
+ </div>
+ <div class="field"><label for="gps">Propósito mayor (Greater Purpose Statement): ¿qué consigues si gestionas bien los dos polos?</label><textarea id="gps" data-k="gps" rows="2" placeholder="Algo que valorarían quienes defienden cada polo"></textarea></div>
+ <div class="field"><label for="fear">Miedo profundo (Deeper Fear): ¿qué pierdes si te quedas en lo negativo de uno de ellos?</label><textarea id="fear" data-k="fear" rows="2" placeholder="Suele ser lo contrario del propósito"></textarea></div>
+ <div class="field"><label for="ctx">Contexto, si quieres (opcional)</label><input type="text" id="ctx" data-k="ctx" placeholder="¿Dónde aparece esta tensión?"></div>
+ <button class="link" type="button" id="example">Ver un ejemplo completo</button>
+</section>
+
+<section class="panel" data-step="2">
+ <h2>Lo positivo de cada polo (upsides)</h2>
+ <p class="lead">¿Qué ganas cuando pones atención en cada polo? Una idea por línea, y procura que los dos lados tengan un número parecido.</p>
+ <div class="two">
+  <div class="field"><label for="lu">Lo positivo de <span class="pl"></span></label><textarea id="lu" data-k="lu" rows="7"></textarea></div>
+  <div class="field"><label for="ru">Lo positivo de <span class="pr"></span></label><textarea id="ru" data-k="ru" rows="7"></textarea></div>
+ </div>
+</section>
+
+<section class="panel" data-step="3">
+ <h2>Lo negativo de cada polo (downsides)</h2>
+ <p class="lead">¿Qué ocurre cuando te centras demasiado en un polo y descuidas el otro? Una idea por línea. Lo negativo de un polo suele ser perder lo positivo del otro: te lo dejamos debajo como referencia.</p>
+ <div class="two">
+  <div class="field"><label for="ld">Lo negativo de <span class="pl"></span></label><textarea id="ld" data-k="ld" rows="7"></textarea><div class="ref" data-ref="ld"></div></div>
+  <div class="field"><label for="rd">Lo negativo de <span class="pr"></span></label><textarea id="rd" data-k="rd" rows="7"></textarea><div class="ref" data-ref="rd"></div></div>
+ </div>
+</section>
+
+<section class="panel" data-step="4">
+ <h2>Señales de alerta (early warnings)</h2>
+ <p class="lead">¿Qué señales concretas te avisarían de que estás entrando en lo negativo de cada polo? Cuanto más fáciles de ver o de contar, mejor.</p>
+ <div class="two">
+  <div class="field"><label for="lw">Señales de que entro en lo negativo de <span class="pl"></span></label><textarea id="lw" data-k="lw" rows="6" placeholder="p. ej. cancelo dos reuniones de seguimiento seguidas"></textarea><div class="ref" data-ref="lw"></div></div>
+  <div class="field"><label for="rw">Señales de que entro en lo negativo de <span class="pr"></span></label><textarea id="rw" data-k="rw" rows="6"></textarea><div class="ref" data-ref="rw"></div></div>
+ </div>
+</section>
+
+<section class="panel" data-step="5">
+ <h2>Pasos de acción (action steps)</h2>
+ <p class="lead">¿Qué harás para mantener lo positivo de cada polo? Concreto: qué, con quién y cuándo. Una acción que sirva a los dos polos a la vez vale doble.</p>
+ <div class="two">
+  <div class="field"><label for="la">Acciones para mantener lo positivo de <span class="pl"></span></label><textarea id="la" data-k="la" rows="6"></textarea><div class="ref" data-ref="la"></div></div>
+  <div class="field"><label for="ra">Acciones para mantener lo positivo de <span class="pr"></span></label><textarea id="ra" data-k="ra" rows="6"></textarea><div class="ref" data-ref="ra"></div></div>
+ </div>
+</section>
+
+<style>
+.map{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"gps gps gps gps" "hl hl hr hr" "al lu ru ar" "wl ld rd wr" "fear fear fear fear";margin-top:10px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"gps gps" "hl hr" "lu ru" "ld rd" "al ar" "wl wr" "fear fear"}}
+@media(max-width:520px){.map{grid-template-columns:minmax(0,1fr);grid-template-areas:"gps" "hl" "lu" "ld" "al" "wl" "hr" "ru" "rd" "ar" "wr" "fear"}}
+.map .c{border-radius:12px;padding:14px 16px;font-size:15px}
+.map .c h4{margin:0 0 6px;font:700 13px/1.3 Inter,sans-serif;color:var(--mute)}
+.map .c ul{margin:0;padding-left:18px}.map .c li{margin-bottom:4px}
+.map .gps{grid-area:gps;background:#1B2D4F;color:#fff}.map .gps h4{color:#e8c983}
+.map .fear{grid-area:fear;background:var(--soft);border:1px dashed var(--mute)}
+.map .hl,.map .hr{font:800 clamp(20px,2.6vw,28px)/1.1 Manrope,sans-serif;padding:4px 6px}
+.map .hl{grid-area:hl;color:var(--navy);text-align:right}.map .hr{grid-area:hr;color:var(--gold)}
+@media(max-width:900px){.map .hl{text-align:left}}
+.map .lu{grid-area:lu;background:var(--navysoft)}.map .ld{grid-area:ld;background:var(--navysoft);border:1px solid var(--navy)}
+.map .ru{grid-area:ru;background:var(--goldsoft)}.map .rd{grid-area:rd;background:var(--goldsoft);border:1px solid var(--gold)}
+.map .al{grid-area:al;border:1px solid var(--line)}.map .ar{grid-area:ar;border:1px solid var(--line)}
+.map .wl{grid-area:wl;border:1px solid var(--line)}.map .wr{grid-area:wr;border:1px solid var(--line)}
+.dots{display:flex;gap:3px;margin-top:8px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.f{background:var(--gold)}
+.loop{display:block;width:min(220px,55%);margin:18px auto 0}
+.block{margin-top:30px}
+.block h3{font-size:22px;margin-bottom:6px}
+.scale{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+@media(max-width:560px){.scale{grid-template-columns:minmax(0,1fr)}}
+.scale input{width:100%;accent-color:#C4922A;height:32px}
+.scale output{font-size:13px;color:var(--mute);display:block}
+.side{background:var(--soft);border-radius:14px;padding:20px}
+.side ul,.side ol{margin:0;padding-left:20px}.side li{margin-bottom:10px}
+.coachbtn{margin-top:14px;min-height:44px;border:1px solid var(--gold);background:var(--goldsoft);border-radius:10px;cursor:pointer;font-weight:600;padding:10px 18px}
+.obs{font-style:italic;color:var(--mute);margin:14px 0 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.err{color:var(--mute);font-size:14px}
+</style>
+<section class="panel" data-step="6">
+ <h2>Tu mapa</h2>
+ <p class="lead">La energía se mueve en forma de infinito: de lo positivo de un polo a su lado negativo, de ahí a lo positivo del otro, y vuelta a empezar. No se trata de frenar ese movimiento, sino de pasar más tiempo en lo positivo y salir antes de lo negativo.</p>
+ <div class="map" id="map"></div>
+ <svg class="loop" viewBox="0 0 200 100" aria-hidden="true"><path d="M100,50 C120,12 178,12 178,50 C178,88 120,88 100,50 C80,12 22,12 22,50 C22,88 80,88 100,50Z" fill="none" stroke="#C4922A" stroke-width="6"/></svg>
+
+ <div class="block">
+  <h3>¿Dónde estás hoy?</h3>
+  <p class="lead" style="margin-bottom:8px">Valora con qué frecuencia vives hoy cada cuadrante. Es una foto del momento, sin respuestas buenas ni malas.</p>
+  <div id="scales"></div>
+ </div>
+
+ <div class="block side">
+  <h3>Lo que muestra tu foto de hoy</h3>
+  <ul id="diag"></ul>
+ </div>
+
+ <div class="block side">
+  <h3>Para seguir reflexionando</h3>
+  <div id="coachzone">
+   <p style="margin:0;color:var(--mute)">Un coach lee tu mapa completo y te devuelve una observación y unas preguntas. Sin respuestas: las respuestas son tuyas.</p>
+   <button class="coachbtn" type="button" id="coach">Pedir preguntas del coach</button>
+   <div id="coachout" aria-live="polite"></div>
+  </div>
+  <ol id="static" hidden>
+   <li>¿Qué te sorprende al ver tu mapa completo?</li>
+   <li>¿Qué parte te ha costado más escribir? ¿Qué te dice eso?</li>
+   <li>Si alguien que defiende el polo que menos valoras leyera tu mapa, ¿qué añadiría?</li>
+   <li>¿Qué señal de alerta vas a vigilar primero? ¿Quién puede ayudarte a verla?</li>
+   <li>¿Cuál es el paso más pequeño que puedes dar esta semana?</li>
+  </ol>
+ </div>
+
+ <div class="actions">
+  <button class="btn pri" type="button" id="dl">Descargar mi mapa</button>
+  <button class="btn" type="button" id="copy">Copiar como texto</button>
+  <button class="btn" type="button" id="reset">Empezar un mapa nuevo</button>
+ </div>
+ <p class="err" id="msg" aria-live="polite"></p>
+</section>
+
+<div class="navrow"><button class="btn" type="button" id="prev">← Anterior</button><button class="btn pri" type="button" id="next">Siguiente →</button></div>
+</main>
+
+<style>
+footer{background:#1B2D4F;color:#cdd6e6;font-size:14px}
+footer .wrap{padding-block:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;font-size:16px;margin-bottom:8px}
+footer a{color:#e8c983}
+footer p{margin:0 0 8px}
+</style>
+<footer><div class="wrap">
+ <div>
+  <h3>Créditos de la metodología</h3>
+  <p>Esta herramienta se inspira en <strong>Polarity Management®</strong>, la metodología creada por <strong>Barry Johnson</strong> y desarrollada por <strong>Polarity Partnerships</strong>. Los conceptos de mapa de polaridad (Polarity Map®), propósito mayor, miedo profundo, señales de alerta y pasos de acción pertenecen a su trabajo.</p>
+  <p>Para profundizar: Barry Johnson, <em>Polarity Management: Identifying and Managing Unsolvable Problems</em> y <em>AND: Making a Difference by Leveraging Polarity, Paradox or Dilemma</em>. Más información en <a href="https://www.polaritypartnerships.com">polaritypartnerships.com</a>.</p>
+  <p>No es un producto oficial de Polarity Partnerships ni sustituye su Polarity Assessment™.</p>
+ </div>
+ <div>
+  <h3>Diseño y facilitación</h3>
+  <p>Mauro Delgado<br>Executive Coach &amp; Senior Consultant · PCC · ICF</p>
+  <p><a href="https://www.mauro-delgado.com">www.mauro-delgado.com</a><br>info@mauro-delgado.com</p>
+  <p style="font-size:13px">Tus respuestas se guardan solo en este navegador.<span id="ainote"> Las preguntas del coach las genera Claude a partir de lo que escribes.</span></p>
+ </div>
+</div></footer>
+
+<script>
+{
+const STEPS=['¿Polaridad?','Tu polaridad','Lo positivo','Lo negativo','Alertas','Acciones','Tu mapa'];
+const LAST=STEPS.length-1;
+const CHECKS=[
+ ['q1','¿Es una tensión que reaparece con el tiempo, en lugar de algo que se resuelve una vez y se cierra?'],
+ ['q2','¿Los dos lados se necesitan? Si eliminaras uno, ¿acabarías echándolo de menos?'],
+ ['q3','Si te centraras solo en un lado durante mucho tiempo, ¿aparecerían problemas?'],
+ ['q4','¿Hay personas razonables y comprometidas que defienden cada lado?']];
+const QUAD=[['lu','Lo positivo de','pl'],['ld','Lo negativo de','pl'],['ru','Lo positivo de','pr'],['rd','Lo negativo de','pr']];
+const FREQ=['','Casi nunca','Pocas veces','A veces','A menudo','Casi siempre'];
+const KEY='brujula-polaridades-v1';
+const blank=()=>({step:0,check:{},left:'',right:'',ctx:'',gps:'',fear:'',lu:'',ru:'',ld:'',rd:'',lw:'',rw:'',la:'',ra:'',sc:{lu:3,ld:3,ru:3,rd:3},coach:null});
+let s=blank();
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lines=t=>String(t||'').split('\n').map(x=>x.replace(/^[-•*\s]+/,'').trim()).filter(Boolean);
+const L=()=>s.left.trim()||'Polo izquierdo',R=()=>s.right.trim()||'Polo derecho';
+const inClaude=!!window.claude;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let snap=()=>{};
+
+$('nav').innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i}"><b>${i+1}</b>${t}</button>`).join('');
+$('checks').innerHTML=CHECKS.map(([k,q])=>`<div class="q"><p>${q}</p><div class="opts">${['Sí','No','No lo sé'].map(o=>`<label><input type="radio" name="${k}" value="${o}">${o}</label>`).join('')}</div></div>`).join('');
+$('scales').innerHTML=QUAD.map(([k,t,c])=>`<div class="scale"><label for="sc-${k}"><strong>${t} <span class="${c}"></span></strong></label><div><input type="range" min="1" max="5" step="1" id="sc-${k}" data-sc="${k}"><output id="o-${k}"></output></div></div>`).join('');
+
+/* references: what the person already wrote, shown under each field */
+const REF={ld:['ru','Lo positivo de ','pr'],rd:['lu','Lo positivo de ','pl'],lw:['ld','Lo negativo de ','pl'],rw:['rd','Lo negativo de ','pr'],la:['lu','Lo positivo de ','pl'],ra:['ru','Lo positivo de ','pr']};
+function refs(){
+ document.querySelectorAll('[data-ref]').forEach(el=>{
+  const [src,t,c]=REF[el.dataset.ref],a=lines(s[src]);
+  el.innerHTML=a.length?`${t}<span class="${c}">${esc(c==='pl'?L():R())}</span> que escribiste:<ul>${a.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul>`:'';
+ });
+}
+function names(){
+ document.querySelectorAll('.pl').forEach(e=>e.textContent=L());
+ document.querySelectorAll('.pr').forEach(e=>e.textContent=R());
+}
+function verdict(){
+ const v=Object.values(s.check),si=v.filter(x=>x==='Sí').length,no=v.filter(x=>x==='No').length,el=$('verdict');
+ if(v.length<4){el.textContent='';return}
+ if(si>=3)el.innerHTML='<strong>Tiene las características de una polaridad.</strong> Merece la pena gestionarla con un mapa en lugar de intentar elegir un ganador.';
+ else if(no>=2)el.innerHTML='<strong>Puede que sea un problema que se puede resolver.</strong> Pregúntate: ¿hay una decisión que, una vez tomada, cierre el tema? Si al pensarlo ves que la tensión volvería, continúa con el mapa.';
+ else el.innerHTML='<strong>No está del todo claro.</strong> Es una buena señal para explorar. Hacer el mapa te ayudará a verlo.';
+}
+function fill(){
+ document.querySelectorAll('[data-k]').forEach(e=>{e.value=s[e.dataset.k]||''});
+ CHECKS.forEach(([k])=>document.querySelectorAll(`input[name=${k}]`).forEach(r=>r.checked=s.check[k]===r.value));
+ QUAD.forEach(([k])=>{$('sc-'+k).value=s.sc[k];$('o-'+k).textContent=s.sc[k]+' · '+FREQ[s.sc[k]]});
+ names();verdict();refs();renderCoach();
+}
+function go(n){
+ s.step=Math.max(0,Math.min(LAST,n|0));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.step===s.step));
+ document.querySelectorAll('[data-go]').forEach(b=>{const i=+b.dataset.go;b.classList.toggle('on',i===s.step);b.classList.toggle('done',i<s.step)});
+ $('prev').style.visibility=s.step?'visible':'hidden';
+ $('next').style.display=s.step===LAST?'none':'';
+ $('next').textContent=s.step===LAST-1?'Ver mi mapa →':'Siguiente →';
+ refs();
+ if(s.step===LAST){drawMap();diag()}
+ document.querySelector('[data-go="'+s.step+'"]')?.scrollIntoView({block:'nearest',inline:'center'});
+ window.scrollTo({top:0});
+ save();
+}
+
+function ul(t){const a=lines(t);return a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p style="margin:0;opacity:.7">Pendiente</p>'}
+function dots(k){return '<div class="dots" title="'+FREQ[s.sc[k]]+'">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=s.sc[k]?'f':'')+'"></i>').join('')+'</div>'}
+function mapInner(){
+ return `<div class="c gps"><h4>Propósito mayor</h4>${esc(s.gps)||'Pendiente'}</div>
+<div class="hl">${esc(L())}</div><div class="hr">Y ${esc(R())}</div>
+<div class="c al"><h4>Pasos de acción</h4>${ul(s.la)}</div>
+<div class="c lu"><h4>Lo positivo</h4>${ul(s.lu)}${dots('lu')}</div>
+<div class="c ru"><h4>Lo positivo</h4>${ul(s.ru)}${dots('ru')}</div>
+<div class="c ar"><h4>Pasos de acción</h4>${ul(s.ra)}</div>
+<div class="c wl"><h4>Señales de alerta</h4>${ul(s.lw)}</div>
+<div class="c ld"><h4>Lo negativo</h4>${ul(s.ld)}${dots('ld')}</div>
+<div class="c rd"><h4>Lo negativo</h4>${ul(s.rd)}${dots('rd')}</div>
+<div class="c wr"><h4>Señales de alerta</h4>${ul(s.rw)}</div>
+<div class="c fear"><h4>Miedo profundo</h4>${esc(s.fear)||'Pendiente'}</div>`;
+}
+function drawMap(){$('map').innerHTML=mapInner()}
+function diagItems(){
+ const {lu,ld,ru,rd}=s.sc,l=L(),r=R(),out=[];
+ if(ld>=4)out.push(`Pasas bastante tiempo en lo negativo de ${l}. Según Johnson, la salida no está en huir de ${l}, sino en recuperar lo positivo de ${r}. ¿Cuál de tus acciones para ${r} podrías activar primero?`);
+ if(rd>=4)out.push(`Pasas bastante tiempo en lo negativo de ${r}. La salida pasa por recuperar lo positivo de ${l}. ¿Qué acción de ${l} te acercaría a ello esta semana?`);
+ if(lu-ru>=2)out.push(`Aprovechas más lo positivo de ${l} que lo de ${r}. ¿Qué te estás perdiendo de ${r}? ¿Qué señal de alerta de ${l} conviene vigilar?`);
+ if(ru-lu>=2)out.push(`Aprovechas más lo positivo de ${r} que lo de ${l}. ¿Qué te estás perdiendo de ${l}? ¿Qué señal de alerta de ${r} conviene vigilar?`);
+ if(lu>=4&&ru>=4&&ld<=2&&rd<=2)out.push(`Estás aprovechando bien los dos polos. ¿Qué estás haciendo que merece la pena proteger?`);
+ if(!out.length)out.push(`Tu experiencia está bastante repartida entre los cuatro cuadrantes. ¿En cuál te gustaría pasar más tiempo dentro de tres meses? ¿Qué acción lo haría posible?`);
+ out.push(`Elige una señal de alerta de cada polo y decide quién puede avisarte cuando aparezca.`);
+ return out;
+}
+function diag(){$('diag').innerHTML=diagItems().map(x=>'<li>'+esc(x)+'</li>').join('')}
+
+function asText(){
+ const b=(t,x)=>t+':\n'+(lines(x).map(y=>'  - '+y).join('\n')||'  (pendiente)');
+ return `BRÚJULA DE POLARIDADES\n${L()} Y ${R()}\n${s.ctx?'Contexto: '+s.ctx+'\n':''}\nPropósito mayor: ${s.gps||'(pendiente)'}\nMiedo profundo: ${s.fear||'(pendiente)'}\n\n${b('Lo positivo de '+L(),s.lu)}\n${b('Lo positivo de '+R(),s.ru)}\n${b('Lo negativo de '+L(),s.ld)}\n${b('Lo negativo de '+R(),s.rd)}\n${b('Señales de alerta de '+L(),s.lw)}\n${b('Señales de alerta de '+R(),s.rw)}\n${b('Pasos de acción para '+L(),s.la)}\n${b('Pasos de acción para '+R(),s.ra)}\n\nDónde estoy hoy (1-5): lo positivo de ${L()} ${s.sc.lu} · lo negativo de ${L()} ${s.sc.ld} · lo positivo de ${R()} ${s.sc.ru} · lo negativo de ${R()} ${s.sc.rd}\n\nInspirado en Polarity Management®, de Barry Johnson y Polarity Partnerships.`;
+}
+
+/* coach, only on the final map */
+function prompt(){
+ return `Actúas como un coach ejecutivo certificado PCC por la ICF. Una persona acaba de completar, de forma individual, su mapa de una polaridad siguiendo la metodología Polarity Management de Barry Johnson (Polarity Partnerships).
+
+Tu único papel es facilitar su reflexión. Reglas estrictas:
+- NUNCA propongas contenido (aspectos positivos o negativos, señales, acciones, propósitos) ni soluciones. No des consejos ni ejemplos. Las respuestas son de la persona.
+- Primero, una observación breve, neutral y apreciativa sobre lo que notas en su mapa: el equilibrio entre polos, un lenguaje que toma partido, ideas vagas, huecos, la coherencia entre lo negativo de un polo y lo positivo del otro, o lo que muestra su autoevaluación. Sin juicios ni tono de enseñanza.
+- Después, de 3 a 4 preguntas poderosas: abiertas, cortas, centradas en la persona, que la lleven a mirar donde aún no ha mirado.
+- Español claro y cálido, en segunda persona del singular (tú).
+
+Su mapa:
+"""
+${asText()}
+Filtro inicial: ${CHECKS.map(([k,q])=>q+' → '+(s.check[k]||'sin responder')).join(' | ')}
+"""
+
+Responde SOLO con JSON válido, sin texto adicional: {"observacion":"...","preguntas":["...","..."]}`;
+}
+function renderCoach(){
+ const o=$('coachout');o.textContent='';const c=s.coach;if(!c)return;
+ if(c.obs){const p=document.createElement('p');p.className='obs';p.textContent=c.obs;o.append(p)}
+ if(c.q?.length){const ol=document.createElement('ol');c.q.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li)});o.append(ol)}
+}
+let samp=null;
+function noCoach(){$('coachzone').hidden=true;$('static').hidden=false;$('ainote').hidden=true}
+if(!inClaude)noCoach();
+else (async()=>{samp=await window.claude.use('sample');if(!samp)noCoach()})();
+$('coach').onclick=async()=>{
+ const btn=$('coach'),o=$('coachout');if(!samp){noCoach();return}
+ btn.disabled=true;const old=btn.textContent;btn.textContent='El coach está leyendo tu mapa…';
+ try{
+  const r=await samp(prompt(),{cache:false});
+  let t=r.text.trim(),j;
+  try{j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){j={observacion:'',preguntas:[t]}}
+  s.coach={obs:String(j.observacion||''),q:(j.preguntas||[]).map(String).slice(0,5)};
+  renderCoach();save();snap();
+ }catch(e){if(e?.code==='not_granted')noCoach();else o.textContent=e?.code==='rate_limited'?'Has hecho muchas consultas seguidas. Inténtalo de nuevo en un rato.':'No ha sido posible obtener las preguntas ahora. Inténtalo de nuevo más tarde.'}
+ btn.disabled=false;btn.textContent=old;
+};
+
+/* events */
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k){s[t.dataset.k]=t.value;if(t.dataset.k==='left'||t.dataset.k==='right')names()}
+ else if(t.dataset.sc){s.sc[t.dataset.sc]=+t.value;$('o-'+t.dataset.sc).textContent=t.value+' · '+FREQ[t.value];drawMap();diag()}
+ else if(t.type==='radio'){s.check[t.name]=t.value;verdict()}
+ save();snap();
+});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+$('prev').onclick=()=>go(s.step-1);
+$('next').onclick=()=>go(s.step+1);
+$('example').onclick=()=>{Object.assign(s,{left:'Estabilidad',right:'Cambio',ctx:'Dirijo un área en una empresa que crece y debe adaptarse sin perder lo que la hizo fuerte (ejemplo ilustrativo).',gps:'Un área sólida y relevante que crece de forma sostenible.',fear:'Un área que se vuelve irrelevante o que se rompe por dentro.',lu:'Procesos fiables\nClientes que confían en mí y en el equipo\nCada persona sabe qué se espera de ella',ru:'Innovación\nAdaptación al mercado\nEnergía y aprendizaje',ld:'Rigidez ante el mercado\nPierdo al talento más inquieto\nComplacencia',rd:'Caos y agotamiento\nPérdida de foco\nClientes desconcertados',lw:'Llevo dos trimestres sin lanzar nada nuevo\nRespondo a ideas nuevas con "aquí siempre lo hemos hecho así"',rw:'Tengo más de tres prioridades "urgentes" a la vez\nAumentan las bajas o la rotación',la:'Reviso cada trimestre los procesos clave con los responsables\nCada mes reconozco en público lo que funciona',ra:'Lanzo un piloto de innovación por trimestre, con fecha de cierre\nCada quince días escucho a un cliente'});fill();save();snap()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());$('msg').textContent='Mapa copiado.'}catch(e){$('msg').textContent='No se ha podido copiar en esta vista.'}};
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){s=blank();b.dataset.c='';b.textContent='Empezar un mapa nuevo';fill();go(0);snap()}else{b.dataset.c='1';b.textContent='Pulsa otra vez para borrar este mapa'}};
+$('dl').onclick=async()=>{
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+ const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa · ${esc(L())} Y ${esc(R())}</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{padding:28px;max-width:1040px;margin:auto}@media print{body{padding:0}}</style></head><body><h2 style="font-size:30px">${esc(L())} Y ${esc(R())}</h2>${s.ctx?'<p class="lead">'+esc(s.ctx)+'</p>':''}<div class="map">${mapInner()}</div><div class="side" style="margin-top:22px"><h3>Lo que muestra mi foto de hoy</h3><ul>${diagItems().map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div><p style="font-size:13px;color:#5a6680;margin-top:24px">Inspirado en Polarity Management®, de Barry Johnson y Polarity Partnerships (polaritypartnerships.com). Herramienta: Mauro Delgado, Executive Coach PCC · ICF · www.mauro-delgado.com</p></body></html>`;
+ const name='Mapa de polaridad - '+(L()+' y '+R()).replace(/[^\p{L}\p{N} _.-]/gu,'')+'.html',blob=new Blob([html],{type:'text/html'});
+ if(!inClaude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();$('msg').textContent='Ábrelo en el navegador e imprímelo o guárdalo como PDF.';return}
+ const d=await window.claude.use('downloads');
+ if(!d){$('msg').textContent='La descarga no está disponible en esta vista. Puedes usar “Copiar como texto”.';return}
+ try{await d.save({filename:name,data:blob});$('msg').textContent='Ábrelo en el navegador e imprímelo o guárdalo como PDF.'}catch(e){$('msg').textContent='No se ha completado la descarga.'}
+};
+
+/* boot */
+const h=window.claude?.hot;
+if(h?.snapshot)snap=()=>h.snapshot(()=>s);
+function start(d){
+ let st=d&&d.left!==undefined?d:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ if(st){s=Object.assign(blank(),st,{sc:Object.assign(blank().sc,st.sc||{}),check:st.check||{},coach:st.coach&&st.coach.q?st.coach:null});if(s.step>LAST)s.step=LAST}
+ fill();go(s.step||0);snap();
+}
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

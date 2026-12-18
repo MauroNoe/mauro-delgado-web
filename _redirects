@@ -15,3 +15,7 @@
 # Evento renombrado: Sesión de Planificación Anual -> Life Planning
 /eventos/planificacion-anual       /es/eventos/life-planning.html  301
 /eventos/planificacion-anual.html  /es/eventos/life-planning.html  301
+
+# Herramientas de reflexión: dirección corta /recursos/<herramienta> -> página en castellano
+/recursos/brujula-de-polaridades       /es/recursos/brujula-de-polaridades.html  301
+/recursos/brujula-de-polaridades.html  /es/recursos/brujula-de-polaridades.html  301

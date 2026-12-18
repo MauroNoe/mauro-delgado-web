@@ -41,3 +41,7 @@ His approach is evidence-based and draws on frameworks such as Carol Dweck (grow
 ## Spanish version
 
 All pages are available in Spanish under https://mauro-delgado.com/es/ (for example, [Preparación para assessment centers y promoción directiva](https://mauro-delgado.com/es/assessment-center-preparation.html)).
+
+## Reflection tools (free, interactive)
+
+- [Polarity Compass — Brújula de polaridades](https://mauro-delgado.com/es/recursos/brujula-de-polaridades.html): guided tool in Spanish (30–45 minutes) to map a leadership polarity in seven steps and end with a visual map, a self-assessment and coaching questions. Inspired by Polarity Management®, by Barry Johnson and Polarity Partnerships. Answers stay in the user's browser.

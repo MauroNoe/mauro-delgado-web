@@ -432,4 +432,10 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://mauro-delgado.com/es/eventos/life-planning.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mauro-delgado.com/es/eventos/life-planning.html"/>
   </url>
+  <url>
+    <loc>https://mauro-delgado.com/es/recursos/brujula-de-polaridades.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
