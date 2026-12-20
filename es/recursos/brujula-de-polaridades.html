@@ -216,7 +216,7 @@ main{padding-block:28px 56px}
  </div>
 
  <div class="actions">
-  <button class="btn pri" type="button" id="dl">Descargar mi mapa</button>
+  <button class="btn pri" type="button" id="dl">Guardar en PDF o imprimir</button>
   <button class="btn" type="button" id="copy">Copiar como texto</button>
   <button class="btn" type="button" id="reset">Empezar un mapa nuevo</button>
  </div>
@@ -248,6 +248,12 @@ footer p{margin:0 0 8px}
   <p style="font-size:13px">Tus respuestas se guardan solo en este navegador.<span id="ainote"> Las preguntas del coach las genera Claude a partir de lo que escribes.</span></p>
  </div>
 </div></footer>
+
+<style>
+#print{display:none}
+@media print{:root{color-scheme:light}body>*{display:none!important}body>#print{display:block!important}#print{padding:0;max-width:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.map .c,.side,.sit,.card,tr{break-inside:avoid}}
+</style>
+<div id="print"></div>
 
 <script>
 {
@@ -402,14 +408,17 @@ $('next').onclick=()=>go(s.step+1);
 $('example').onclick=()=>{Object.assign(s,{left:'Estabilidad',right:'Cambio',ctx:'Dirijo un área en una empresa que crece y debe adaptarse sin perder lo que la hizo fuerte (ejemplo ilustrativo).',gps:'Un área sólida y relevante que crece de forma sostenible.',fear:'Un área que se vuelve irrelevante o que se rompe por dentro.',lu:'Procesos fiables\nClientes que confían en mí y en el equipo\nCada persona sabe qué se espera de ella',ru:'Innovación\nAdaptación al mercado\nEnergía y aprendizaje',ld:'Rigidez ante el mercado\nPierdo al talento más inquieto\nComplacencia',rd:'Caos y agotamiento\nPérdida de foco\nClientes desconcertados',lw:'Llevo dos trimestres sin lanzar nada nuevo\nRespondo a ideas nuevas con "aquí siempre lo hemos hecho así"',rw:'Tengo más de tres prioridades "urgentes" a la vez\nAumentan las bajas o la rotación',la:'Reviso cada trimestre los procesos clave con los responsables\nCada mes reconozco en público lo que funciona',ra:'Lanzo un piloto de innovación por trimestre, con fecha de cierre\nCada quince días escucho a un cliente'});fill();save();snap()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());$('msg').textContent='Mapa copiado.'}catch(e){$('msg').textContent='No se ha podido copiar en esta vista.'}};
 $('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){s=blank();b.dataset.c='';b.textContent='Empezar un mapa nuevo';fill();go(0);snap()}else{b.dataset.c='1';b.textContent='Pulsa otra vez para borrar este mapa'}};
+const today=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+function report(){return `<h2 style="font-size:30px">${esc(L())} Y ${esc(R())}</h2><p class="lead">${today()}${s.ctx?' · '+esc(s.ctx):''}</p><div class="map">${mapInner()}</div><div class="side" style="margin-top:22px"><h3>Lo que muestra mi foto de hoy</h3><ul>${diagItems().map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>${s.coach?.q?.length?'<div class="side" style="margin-top:18px"><h3>Preguntas para seguir reflexionando</h3>'+(s.coach.obs?'<p class="obs">'+esc(s.coach.obs)+'</p>':'')+'<ol>'+s.coach.q.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':''}<p style="font-size:13px;color:#5a6680;margin-top:24px">Inspirado en Polarity Management®, de Barry Johnson y Polarity Partnerships (polaritypartnerships.com). Herramienta: Mauro Delgado, Executive Coach PCC · ICF · www.mauro-delgado.com</p>`}
 $('dl').onclick=async()=>{
+ const m=$('msg');
+ if(!inClaude){$('print').innerHTML=report();m.textContent='';try{window.print()}catch(e){m.textContent='Usa la opción Imprimir de tu navegador y elige “Guardar como PDF”.'}return}
  const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
- const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa · ${esc(L())} Y ${esc(R())}</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{padding:28px;max-width:1040px;margin:auto}@media print{body{padding:0}}</style></head><body><h2 style="font-size:30px">${esc(L())} Y ${esc(R())}</h2>${s.ctx?'<p class="lead">'+esc(s.ctx)+'</p>':''}<div class="map">${mapInner()}</div><div class="side" style="margin-top:22px"><h3>Lo que muestra mi foto de hoy</h3><ul>${diagItems().map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div><p style="font-size:13px;color:#5a6680;margin-top:24px">Inspirado en Polarity Management®, de Barry Johnson y Polarity Partnerships (polaritypartnerships.com). Herramienta: Mauro Delgado, Executive Coach PCC · ICF · www.mauro-delgado.com</p></body></html>`;
- const name='Mapa de polaridad - '+(L()+' y '+R()).replace(/[^\p{L}\p{N} _.-]/gu,'')+'.html',blob=new Blob([html],{type:'text/html'});
- if(!inClaude){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();$('msg').textContent='Ábrelo en el navegador e imprímelo o guárdalo como PDF.';return}
- const d=await window.claude.use('downloads');
- if(!d){$('msg').textContent='La descarga no está disponible en esta vista. Puedes usar “Copiar como texto”.';return}
- try{await d.save({filename:name,data:blob});$('msg').textContent='Ábrelo en el navegador e imprímelo o guárdalo como PDF.'}catch(e){$('msg').textContent='No se ha completado la descarga.'}
+ const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mapa · ${esc(L())} Y ${esc(R())}</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{padding:28px;max-width:1040px;margin:auto}#print{display:none}@media print{body{padding:0}}</style></head><body>${report()}<script>addEventListener('load',()=>setTimeout(()=>{try{print()}catch(e){}},600))<\/script></body></html>`;
+ const blob=new Blob([html],{type:'text/html'});
+ let d=null;try{d=await window.claude.use('downloads')}catch(e){}
+ if(!d){m.textContent='Desde esta vista no se puede descargar. Abre la herramienta desde www.mauro-delgado.com para guardarla en PDF, o usa “Copiar como texto”.';return}
+ try{await d.save({filename:'Mapa de polaridad - '+(L()+' y '+R()).replace(/[^\p{L}\p{N} _.-]/gu,'')+'.html',data:blob});m.textContent='Descargado. Al abrir el archivo se abrirá la opción de imprimir, donde puedes elegir “Guardar como PDF”.'}catch(e){m.textContent='No se ha completado la descarga.'}
 };
 
 /* boot */

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rueda de la vida — Mauro Delgado, PCC</title>
+<link rel="icon" href="/assets/img/logo_mauro_delgado_icono_circular.svg">
+<meta name="claude:search" content="Herramienta guiada en español para hacer tu rueda de la vida en seis pasos: elegir y renombrar tus áreas, valorar tu satisfacción de 0 a 10, explicar cada número, elegir hasta tres prioridades con su objetivo y definir el primer paso. Dibuja la rueda en vivo, con la foto de hoy y la de tus objetivos, y termina con observaciones y preguntas de coach. Inspirada en la Wheel of Life de Paul J. Meyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1829);--ink:light-dark(#1B2D4F,#e9edf4);--mute:light-dark(#5a6680,#a3aec2);--navy:light-dark(#1B2D4F,#8fa8d6);--gold:#C4922A;--line:light-dark(#dde2ea,#243453);--soft:light-dark(#f4f6f9,#15223a);--goldsoft:light-dark(#fbf4e6,#2a2414);--navysoft:light-dark(#eaeef5,#18284a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+textarea,input[type=text],input[type=date]{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+textarea::placeholder,input::placeholder{color:var(--mute);opacity:.75}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Barra de la web: logo y vuelta a Recursos -->
+<style>
+.md-topbar{background:#fff;border-bottom:1px solid #dde2ea}
+.md-topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:8px}
+.md-topbar img{display:block;height:34px;width:auto}
+.md-topbar a.back{color:#1B2D4F;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.md-topbar a.back:hover,.md-topbar a.back:focus-visible{color:#C4922A;text-decoration:underline}
+</style>
+<div class="md-topbar"><div class="wrap">
+ <a href="/es/" aria-label="Mauro Delgado, inicio"><img src="/assets/img/logo_mauro_delgado_horizontal.svg" alt="Mauro Delgado"></a>
+ <a class="back" href="/es/recursos.html#herramientas">← Volver a Recursos</a>
+</div></div>
+
+<style>
+header{background:#1B2D4F;color:#fff}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:20px;flex-wrap:wrap}
+header svg{width:72px;flex:none}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:#cdd6e6;max-width:62ch}
+header .credit{font-size:13px;color:#e8c983;margin-top:6px}
+</style>
+<header>
+ <div class="wrap">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"><circle r="44" fill="none" stroke="#C4922A" stroke-width="6"/><g stroke="#C4922A" stroke-width="3"><line x1="0" y1="-44" x2="0" y2="44"/><line x1="-44" y1="0" x2="44" y2="0"/><line x1="-31" y1="-31" x2="31" y2="31"/><line x1="-31" y1="31" x2="31" y2="-31"/></g><circle r="8" fill="#C4922A"/></svg>
+  <div>
+   <h1>Rueda de la vida</h1>
+   <p>Una foto honesta de cómo está hoy cada área de tu vida, y un primer paso concreto hacia donde quieres llevarla.</p>
+   <p class="credit">Inspirada en la Wheel of Life® de Paul J. Meyer (Success Motivation Institute).</p>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.steps{border-bottom:1px solid var(--line);background:var(--soft);position:sticky;top:0;z-index:5}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+nav.steps button{flex:none;border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--mute);min-height:40px}
+nav.steps button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+nav.steps button.on{background:#1B2D4F;color:#fff}
+nav.steps button.on b{background:var(--gold);color:#1B2D4F}
+nav.steps button.done b{background:var(--gold);color:#fff}
+</style>
+<nav class="steps" aria-label="Pasos"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding-block:28px 56px}
+.panel{display:none}.panel.on{display:block}
+.panel h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:10px}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 22px}
+.field{margin-bottom:18px}
+.field label,.lbl{display:block;font-weight:600;margin-bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.arow{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.arow .num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--navysoft);font-size:13px;font-weight:600}
+.x{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer;font-size:20px;color:var(--mute)}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:#1B2D4F;color:#fff;border-color:#1B2D4F}
+.link{border:0;background:none;color:var(--gold);font-weight:600;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sc label{font-weight:600;grid-column:1/-1}
+.sc input{width:100%;accent-color:#C4922A;height:32px}
+.sc output{font:800 22px/1 Manrope,sans-serif;text-align:right;color:var(--gold)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:4px}
+.card .meta{color:var(--mute);font-size:14px;margin:0 0 12px}
+.chk{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:48px;margin-bottom:8px}
+.chk input{accent-color:#C4922A;width:20px;height:20px}
+.chk.on{border-color:var(--gold);background:var(--goldsoft)}
+.chk span{flex:1}.chk em{font-style:normal;font-weight:700;color:var(--gold)}
+.note{font-size:14px;color:var(--mute)}
+.wheel{width:100%;max-width:460px;display:block;margin:0 auto}
+.wheel text{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.wheel .sv{fill:var(--gold);font-weight:800}
+.wheel .grid{fill:none;stroke:var(--line)}
+.wheel .cur{fill:var(--gold);fill-opacity:.82;stroke:var(--bg);stroke-width:1.5}
+.wheel .tgt{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-dasharray:6 4}
+.legend{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;background:var(--gold)}
+.legend i.t{background:none;border:2px dashed var(--navy)}
+.sticky{position:sticky;top:76px}
+@media(max-width:760px){.sticky{position:static}}
+</style>
+<main class="wrap">
+
+<section class="panel" data-step="0">
+ <h2>Tus áreas</h2>
+ <p class="lead">Cada porción de la rueda es un área de tu vida. Te proponemos ocho; cámbialas, renómbralas, quita o añade (entre 4 y 10) hasta que la rueda tenga sentido para ti.</p>
+ <div class="two">
+  <div><div id="alist"></div><button class="btn" type="button" id="add">+ Añadir un área</button>
+   <p class="note" style="margin-top:14px">Otras áreas que algunas personas usan: espiritualidad, ocio y diversión, entorno físico, contribución, amistades.</p>
+   <button class="link" type="button" id="example">Ver un ejemplo completo</button></div>
+  <div class="sticky"><svg class="wheel" id="w0" viewBox="-290 -225 580 450" role="img" aria-label="Rueda con tus áreas"></svg></div>
+ </div>
+</section>
+
+<section class="panel" data-step="1">
+ <h2>Tu foto de hoy</h2>
+ <p class="lead">Valora tu nivel de satisfacción en cada área: el centro es 0 y el borde es 10. Ve rápido; la primera respuesta suele ser la más honesta.</p>
+ <div class="two">
+  <div id="scores"></div>
+  <div class="sticky"><svg class="wheel" id="w1" viewBox="-290 -225 580 450" role="img" aria-label="Tu rueda de hoy"></svg><p class="note" style="text-align:center">Si esta rueda fuera la de un coche, ¿cómo rodaría?</p></div>
+ </div>
+</section>
+
+<section class="panel" data-step="2">
+ <h2>Por qué ese número</h2>
+ <p class="lead">El número importa menos que lo que hay detrás. Si has puesto un 6 y no un 5, es porque algo ya funciona. Unas líneas por área son suficientes.</p>
+ <div id="whys"></div>
+</section>
+
+<section class="panel" data-step="3">
+ <h2>Hacia dónde quieres ir</h2>
+ <p class="lead">No hace falta mover toda la rueda a la vez. Elige hasta tres áreas en las que un avance marcaría la diferencia, define dónde quieres estar y cómo sabrás que has llegado.</p>
+ <div class="two">
+  <div><div class="lbl">Tus áreas prioritarias (hasta 3)</div><div id="prio"></div><p class="note" id="pmsg" aria-live="polite"></p>
+   <div class="field" style="margin-top:14px"><label for="date">¿Para cuándo quieres llegar?</label><input type="text" id="date" data-k="date" placeholder="p. ej. diciembre de 2027"></div></div>
+  <div class="sticky"><svg class="wheel" id="w3" viewBox="-290 -225 580 450" role="img" aria-label="Tu rueda de hoy y tus objetivos"></svg><div class="legend"><span><i></i>Hoy</span><span><i class="t"></i>Objetivo</span></div></div>
+ </div>
+ <div id="targets" style="margin-top:20px"></div>
+</section>
+
+<section class="panel" data-step="4">
+ <h2>El primer paso</h2>
+ <p class="lead">Los avances se hacen punto a punto. Piensa solo en subir un punto en cada área prioritaria: ¿qué harás, cuándo y qué harás si algo se cruza?</p>
+ <div id="acts"></div>
+ <div class="field"><label for="who">¿Quién te puede acompañar para que lo cumplas?</label><input type="text" id="who" data-k="who" placeholder="Una persona, un compañero de accountability, tu coach…"></div>
+</section>
+
+<style>
+.block{margin-top:30px}
+.block h3{font-size:22px;margin-bottom:8px}
+.side{background:var(--soft);border-radius:14px;padding:20px}
+.side ul,.side ol{margin:0;padding-left:20px}.side li{margin-bottom:10px}
+.sum{width:100%;border-collapse:collapse;font-size:15px}
+.sum th,.sum td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum th{font-size:13px;color:var(--mute);font-weight:600}
+.sum td.n{font:800 18px Manrope,sans-serif;color:var(--gold);white-space:nowrap}
+.coachbtn{margin-top:14px;min-height:44px;border:1px solid var(--gold);background:var(--goldsoft);border-radius:10px;cursor:pointer;font-weight:600;padding:10px 18px}
+.obs{font-style:italic;color:var(--mute);margin:14px 0 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.err{color:var(--mute);font-size:14px}
+</style>
+<section class="panel" data-step="5">
+ <h2>Tu rueda</h2>
+ <p class="lead">Esta es tu foto de hoy y la dirección que has elegido. No hay ruedas buenas ni malas: solo información para decidir dónde poner tu energía.</p>
+ <div class="two">
+  <div><svg class="wheel" id="w5" viewBox="-290 -225 580 450" role="img" aria-label="Tu rueda completa"></svg><div class="legend"><span><i></i>Hoy</span><span><i class="t"></i>Objetivo</span></div></div>
+  <div class="side"><h3>Lo que muestra tu rueda</h3><ul id="diag"></ul></div>
+ </div>
+ <div class="block"><h3>Tu plan</h3><div class="scroll"><table class="sum stack" id="sum"></table></div></div>
+ <div class="block side">
+  <h3>Para seguir reflexionando</h3>
+  <div id="coachzone">
+   <p style="margin:0;color:var(--mute)">Un coach lee tu rueda completa y te devuelve una observación y unas preguntas. Sin respuestas: las respuestas son tuyas.</p>
+   <button class="coachbtn" type="button" id="coach">Pedir preguntas del coach</button>
+   <div id="coachout" aria-live="polite"></div>
+  </div>
+  <ol id="static" hidden>
+   <li>¿Qué te sorprende al ver tu rueda completa?</li>
+   <li>¿Qué área, si sube un punto, haría girar mejor a las demás?</li>
+   <li>¿Qué estás haciendo en tus áreas más altas que podrías llevar a otras?</li>
+   <li>¿Qué tendrías que dejar de hacer para que tu primer paso tenga sitio en tu agenda?</li>
+   <li>Si dentro de un año miras esta rueda, ¿qué te gustaría haber hecho?</li>
+  </ol>
+ </div>
+ <div class="actions">
+  <button class="btn pri" type="button" id="dl">Guardar en PDF o imprimir</button>
+  <button class="btn" type="button" id="copy">Copiar como texto</button>
+  <button class="btn" type="button" id="reset">Empezar una rueda nueva</button>
+ </div>
+ <p class="err" id="msg" aria-live="polite"></p>
+</section>
+
+<div class="navrow"><button class="btn" type="button" id="prev">← Anterior</button><button class="btn pri" type="button" id="next">Siguiente →</button></div>
+</main>
+
+<style>
+footer{background:#1B2D4F;color:#cdd6e6;font-size:14px}
+footer .wrap{padding-block:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;font-size:16px;margin-bottom:8px}
+footer a{color:#e8c983}
+footer p{margin:0 0 8px}
+</style>
+<footer><div class="wrap">
+ <div>
+  <h3>Créditos y fuentes</h3>
+  <p>La <strong>Rueda de la vida</strong> (Wheel of Life®) se atribuye a <strong>Paul J. Meyer</strong>, fundador del Success Motivation® Institute, que la creó en los años sesenta para sus programas de fijación de objetivos. Wheel of Life es una marca de Meyer Resource Group.</p>
+  <p>El recorrido (por qué ese número, cómo sabrás que has llegado, subir punto a punto y plan B) sigue <em>La Rueda de la Excelencia</em>, el material de trabajo de Mauro Delgado.</p>
+  <p>Para profundizar: <a href="https://positivepsychology.com/wheel-of-life/">The Wheel of Life: How to Apply It in Coaching (PositivePsychology.com)</a> · <a href="https://www.mindtools.com/ak6jd6w/the-wheel-of-life">The Wheel of Life (MindTools)</a>.</p>
+  <p>No es un producto oficial de Meyer Resource Group.</p>
+ </div>
+ <div>
+  <h3>Diseño y facilitación</h3>
+  <p>Mauro Delgado<br>Executive Coach &amp; Senior Consultant · PCC · ICF</p>
+  <p><a href="https://www.mauro-delgado.com">www.mauro-delgado.com</a><br>info@mauro-delgado.com</p>
+  <p style="font-size:13px">Tus respuestas se guardan solo en este navegador.<span id="ainote"> Las preguntas del coach las genera Claude a partir de lo que escribes.</span></p>
+ </div>
+</div></footer>
+
+<style>
+#print{display:none}
+@media print{:root{color-scheme:light}body>*{display:none!important}body>#print{display:block!important}#print{padding:0;max-width:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.map .c,.side,.sit,.card,tr{break-inside:avoid}}
+</style>
+<div id="print"></div>
+
+<script>
+{
+const STEPS=['Tus áreas','Tu foto de hoy','Por qué ese número','Hacia dónde','Primer paso','Tu rueda'];
+const LAST=STEPS.length-1,MAXP=3;
+const DEF=['Familia','Carrera profesional','Salud','Finanzas','Crecimiento personal','Pareja','Actitud','Vida social'];
+const KEY='rueda-de-la-vida-v1';
+const mk=n=>({n,v:5,why:'',p:false,t:null,know:'',act:'',when:'',planb:''});
+const blank=()=>({step:0,areas:DEF.map(mk),date:'',who:'',coach:null});
+let s=blank();
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=(a,i)=>a.n.trim()||'Área '+(i+1);
+const tg=a=>a.t==null?Math.min(10,a.v+2):a.t;
+const prios=()=>s.areas.map((a,i)=>[a,i]).filter(([a])=>a.p);
+const inClaude=!!window.claude;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let snap=()=>{};
+
+$('nav').innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i}"><b>${i+1}</b>${t}</button>`).join('');
+
+/* wheel */
+function wheelSVG(withT){
+ const A=s.areas,n=A.length,R=150,pt=(r,a)=>[(r*Math.cos(a)).toFixed(1),(r*Math.sin(a)).toFixed(1)];
+ const ang=i=>-Math.PI/2+i*2*Math.PI/n;
+ const arc=(r,i)=>{if(r<=0)return '';const [x0,y0]=pt(r,ang(i)),[x1,y1]=pt(r,ang(i+1));return `M0 0L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z`};
+ let g='';
+ for(let k=2;k<=10;k+=2)g+=`<circle class="grid" r="${R*k/10}"/>`;
+ A.forEach((a,i)=>{const [x,y]=pt(R,ang(i));g+=`<line class="grid" x1="0" y1="0" x2="${x}" y2="${y}"/>`});
+ A.forEach((a,i)=>{g+=`<path class="cur" d="${arc(R*a.v/10,i)}"/>`});
+ if(withT)A.forEach((a,i)=>{if(a.p){const r=R*tg(a)/10,[x0,y0]=pt(r,ang(i)),[x1,y1]=pt(r,ang(i+1));g+=`<path class="tgt" d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}"/>`}});
+ A.forEach((a,i)=>{
+  const m=(ang(i)+ang(i+1))/2,[x,y]=pt(R+22,m),c=Math.cos(m),an=Math.abs(c)<.2?'middle':c>0?'start':'end';
+  const dy=Math.sin(m)>.5?12:Math.sin(m)<-.5?-4:4;
+  let t=nm(a,i);if(t.length>24)t=t.slice(0,23)+'…';
+  const sv=`<tspan class="sv">${a.v}${withT&&a.p?'→'+tg(a):''}</tspan>`,sp=t.length>13?t.lastIndexOf(' ',13)>0?t.lastIndexOf(' ',13):t.indexOf(' '):-1;
+  if(sp>0)g+=`<text x="${x}" y="${(+y+dy-8).toFixed(1)}" text-anchor="${an}">${esc(t.slice(0,sp))}<tspan x="${x}" dy="16">${esc(t.slice(sp+1))} ${sv}</tspan></text>`;
+  else g+=`<text x="${x}" y="${(+y+dy).toFixed(1)}" text-anchor="${an}">${esc(t)} ${sv}</text>`;
+ });
+ return g;
+}
+function drawW(id,withT){const el=$(id);if(el)el.innerHTML=wheelSVG(withT)}
+
+/* panels */
+function rAreas(){
+ $('alist').innerHTML=s.areas.map((a,i)=>`<div class="arow"><span class="num">${i+1}</span><input type="text" id="an-${i}" data-a="${i}" data-f="n" value="${esc(a.n)}" aria-label="Nombre del área ${i+1}"><button class="x" type="button" data-del="${i}" aria-label="Quitar ${esc(nm(a,i))}" ${s.areas.length<=4?'disabled':''}>×</button></div>`).join('');
+ $('add').disabled=s.areas.length>=10;
+ drawW('w0',false);
+}
+function rScores(){
+ $('scores').innerHTML=s.areas.map((a,i)=>`<div class="sc"><label for="v-${i}">${esc(nm(a,i))}</label><input type="range" min="0" max="10" step="1" id="v-${i}" data-a="${i}" data-f="v" value="${a.v}"><output id="ov-${i}">${a.v}</output></div>`).join('');
+ drawW('w1',false);
+}
+function rWhys(){
+ $('whys').innerHTML=s.areas.map((a,i)=>`<div class="field"><label for="why-${i}">${esc(nm(a,i))} · <span style="color:var(--gold)">${a.v}/10</span></label><textarea id="why-${i}" data-a="${i}" data-f="why" rows="2" placeholder="¿Qué hace que sea un ${a.v} y no un ${Math.max(0,a.v-1)}? ¿Qué ya funciona?">${esc(a.why)}</textarea></div>`).join('');
+}
+function rPrio(){
+ $('prio').innerHTML=s.areas.map((a,i)=>`<label class="chk ${a.p?'on':''}"><input type="checkbox" id="p-${i}" data-a="${i}" data-f="p" ${a.p?'checked':''}><span>${esc(nm(a,i))}</span><em>${a.v}</em></label>`).join('');
+ const P=prios();
+ $('targets').innerHTML=P.length?P.map(([a,i])=>`<div class="card"><h3>${esc(nm(a,i))}</h3><p class="meta">Hoy: ${a.v}/10</p>
+  <div class="sc"><label for="t-${i}">¿Dónde quieres estar?</label><input type="range" min="${a.v}" max="10" step="1" id="t-${i}" data-a="${i}" data-f="t" value="${tg(a)}"><output id="ot-${i}">${tg(a)}</output></div>
+  <div class="field" style="margin-top:12px"><label for="k-${i}">¿Cómo sabrás que estás en un <span id="kt-${i}">${tg(a)}</span>? ¿Qué estará pasando que hoy no pasa?</label><textarea id="k-${i}" data-a="${i}" data-f="know" rows="3">${esc(a.know)}</textarea></div></div>`).join('')
+  :'<p class="note">Elige al menos un área para definir hacia dónde quieres llevarla.</p>';
+ drawW('w3',true);
+}
+function rActs(){
+ const P=prios();
+ $('acts').innerHTML=P.length?P.map(([a,i])=>`<div class="card"><h3>${esc(nm(a,i))}</h3><p class="meta">Del ${a.v} al ${Math.min(10,a.v+1)} · objetivo ${tg(a)}</p>
+  <div class="field"><label for="ac-${i}">¿Qué harás para pasar de un ${a.v} a un ${Math.min(10,a.v+1)}? Sé concreto.</label><textarea id="ac-${i}" data-a="${i}" data-f="act" rows="3">${esc(a.act)}</textarea></div>
+  <div class="field"><label for="wh-${i}">¿Cuándo? Ponlo en tu agenda.</label><input type="text" id="wh-${i}" data-a="${i}" data-f="when" value="${esc(a.when)}" placeholder="p. ej. martes y jueves a las 7:30"></div>
+  <div class="field"><label for="pb-${i}">Plan B: si algo se cruza, ¿qué harás en su lugar?</label><input type="text" id="pb-${i}" data-a="${i}" data-f="planb" value="${esc(a.planb)}"></div></div>`).join('')
+  :'<p class="note">Vuelve al paso anterior y elige al menos un área prioritaria.</p>';
+}
+function diagItems(){
+ const A=s.areas.map((a,i)=>({n:nm(a,i),v:a.v,p:a.p})),out=[];
+ const mx=Math.max(...A.map(a=>a.v)),mn=Math.min(...A.map(a=>a.v));
+ const hi=A.filter(a=>a.v===mx).map(a=>a.n),lo=A.filter(a=>a.v===mn).map(a=>a.n);
+ const avg=(A.reduce((t,a)=>t+a.v,0)/A.length).toFixed(1).replace('.',',');
+ out.push(`Tu satisfacción media hoy es de ${avg} sobre 10. Lo más alto: ${hi.join(', ')} (${mx}). ¿Qué haces ahí que podrías llevar a otras áreas?`);
+ if(mx-mn>=5)out.push(`Hay bastante distancia entre tus áreas, de ${mn} a ${mx}. ¿Cómo rueda hoy tu rueda? ¿Qué área, si sube un punto, haría girar mejor a las demás?`);
+ else out.push(`Tu rueda es bastante pareja: todas tus áreas están entre ${mn} y ${mx}. ¿Es la forma que quieres, o te gustaría que alguna destacara más?`);
+ const P=A.filter(a=>a.p);
+ if(P.length)out.push(`Has elegido trabajar ${P.map(a=>a.n).join(', ')}. ¿Qué tienen en común estas áreas? ¿Qué cambiaría en el resto si avanzas en ellas?`);
+ const low=A.filter(a=>!a.p&&a.v<=4);
+ if(P.length&&low.length)out.push(`${low.map(a=>a.n).join(', ')} ${low.length>1?'están':'está'} en ${low.length>1?'valores bajos':'un valor bajo'} y no ${low.length>1?'las':'la'} has elegido como prioridad. Puede ser una decisión consciente. ¿Lo es?`);
+ out.push('Decide hoy cuándo vas a revisar esta rueda, por ejemplo dentro de tres meses, y ponlo en tu agenda.');
+ return out;
+}
+function sumRows(){
+ const P=prios();
+ return '<thead><tr><th>Área</th><th>Hoy → objetivo</th><th>Cómo sabré que he llegado</th><th>Primer paso</th><th>Cuándo · plan B</th></tr></thead><tbody>'+
+ (P.length?P.map(([a,i])=>`<tr><td><strong>${esc(nm(a,i))}</strong></td><td class="n">${a.v} → ${tg(a)}</td><td>${esc(a.know)||'—'}</td><td>${esc(a.act)||'—'}</td><td>${esc(a.when)||'—'}${a.planb?'<br><span class="note">Plan B: '+esc(a.planb)+'</span>':''}</td></tr>`).join(''):'<tr><td colspan="5">Aún no has elegido áreas prioritarias.</td></tr>')+'</tbody>';
+}
+function final(){
+ drawW('w5',true);
+ $('diag').innerHTML=diagItems().map(x=>'<li>'+esc(x)+'</li>').join('');
+ $('sum').innerHTML=sumRows();
+}
+const RENDER=[rAreas,rScores,rWhys,rPrio,rActs,final];
+
+function asText(){
+ const A=s.areas.map((a,i)=>`- ${nm(a,i)}: ${a.v}/10${a.why?' · '+a.why.replace(/\n/g,' '):''}`).join('\n');
+ const P=prios().map(([a,i])=>`* ${nm(a,i)} (${a.v} → ${tg(a)})\n  Cómo sabré que he llegado: ${a.know||'(pendiente)'}\n  Primer paso: ${a.act||'(pendiente)'}\n  Cuándo: ${a.when||'(pendiente)'}\n  Plan B: ${a.planb||'(pendiente)'}`).join('\n');
+ return `RUEDA DE LA VIDA\n\nMi foto de hoy (0-10):\n${A}\n\nMis prioridades${s.date?' (para '+s.date+')':''}:\n${P||'(pendiente)'}\n${s.who?'\nMe acompaña: '+s.who+'\n':''}\nInspirada en la Wheel of Life® de Paul J. Meyer. Herramienta: Mauro Delgado · www.mauro-delgado.com`;
+}
+
+function fill(){document.querySelectorAll('[data-k]').forEach(e=>{e.value=s[e.dataset.k]||''});renderCoach()}
+function go(n){
+ s.step=Math.max(0,Math.min(LAST,n|0));
+ RENDER[s.step]();
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.step===s.step));
+ document.querySelectorAll('[data-go]').forEach(b=>{const i=+b.dataset.go;b.classList.toggle('on',i===s.step);b.classList.toggle('done',i<s.step)});
+ $('prev').style.visibility=s.step?'visible':'hidden';
+ $('next').style.display=s.step===LAST?'none':'';
+ $('next').textContent=s.step===LAST-1?'Ver mi rueda →':'Siguiente →';
+ document.querySelector('[data-go="'+s.step+'"]')?.scrollIntoView({block:'nearest',inline:'center'});
+ window.scrollTo({top:0});
+ save();
+}
+
+/* coach */
+function prompt(){
+ return `Actúas como un coach ejecutivo certificado PCC por la ICF. Una persona acaba de completar, de forma individual, su rueda de la vida (Wheel of Life, de Paul J. Meyer): ha valorado su satisfacción de 0 a 10 en cada área, ha explicado sus números, ha elegido prioridades con objetivo y un primer paso.
+
+Tu único papel es facilitar su reflexión. Reglas estrictas:
+- NUNCA propongas objetivos, acciones, áreas ni soluciones. No des consejos ni ejemplos. Las respuestas son de la persona.
+- Primero, una observación breve, neutral y apreciativa sobre lo que notas en su rueda: el equilibrio entre áreas, la relación entre áreas altas y bajas, la coherencia entre sus números, sus prioridades y su primer paso, ideas vagas o huecos. Sin juicios ni tono de enseñanza.
+- Después, de 3 a 4 preguntas poderosas: abiertas, cortas, centradas en la persona, que la lleven a mirar donde aún no ha mirado.
+- Español claro y cálido, en segunda persona del singular (tú).
+
+Su rueda:
+"""
+${asText()}
+"""
+
+Responde SOLO con JSON válido, sin texto adicional: {"observacion":"...","preguntas":["...","..."]}`;
+}
+function renderCoach(){
+ const o=$('coachout');o.textContent='';const c=s.coach;if(!c)return;
+ if(c.obs){const p=document.createElement('p');p.className='obs';p.textContent=c.obs;o.append(p)}
+ if(c.q?.length){const ol=document.createElement('ol');c.q.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li)});o.append(ol)}
+}
+let samp=null;
+function noCoach(){$('coachzone').hidden=true;$('static').hidden=false;$('ainote').hidden=true}
+if(!inClaude)noCoach();
+else (async()=>{try{samp=await window.claude.use('sample')}catch(e){}if(!samp)noCoach()})();
+$('coach').onclick=async()=>{
+ const btn=$('coach'),o=$('coachout');if(!samp){noCoach();return}
+ btn.disabled=true;const old=btn.textContent;btn.textContent='El coach está leyendo tu rueda…';
+ try{
+  const r=await samp(prompt(),{cache:false});
+  let t=r.text.trim(),j;
+  try{j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){j={observacion:'',preguntas:[t]}}
+  s.coach={obs:String(j.observacion||''),q:(j.preguntas||[]).map(String).slice(0,5)};
+  renderCoach();save();snap();
+ }catch(e){if(e?.code==='not_granted')noCoach();else o.textContent=e?.code==='rate_limited'?'Has hecho muchas consultas seguidas. Inténtalo de nuevo en un rato.':'No ha sido posible obtener las preguntas ahora. Inténtalo de nuevo más tarde.'}
+ btn.disabled=false;btn.textContent=old;
+};
+
+/* events */
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k)s[t.dataset.k]=t.value;
+ else if(t.dataset.a!==undefined){
+  const a=s.areas[+t.dataset.a],f=t.dataset.f,i=+t.dataset.a;
+  if(f==='v'){a.v=+t.value;if(a.t!=null&&a.t<a.v)a.t=a.v;$('ov-'+i).textContent=t.value;drawW('w1',false)}
+  else if(f==='t'){a.t=+t.value;$('ot-'+i).textContent=t.value;$('kt-'+i).textContent=t.value;drawW('w3',true)}
+  else if(f==='p'){
+   if(t.checked&&prios().length>=MAXP){t.checked=false;$('pmsg').textContent='Puedes elegir hasta tres áreas. Quita una para elegir otra.';return}
+   a.p=t.checked;$('pmsg').textContent='';rPrio();
+  }
+  else{a[f]=t.value;if(f==='n')drawW('w0',false)}
+ }
+ save();snap();
+});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const d=e.target.closest('[data-del]');if(d&&s.areas.length>4){s.areas.splice(+d.dataset.del,1);rAreas();save();snap()}
+});
+$('add').onclick=()=>{if(s.areas.length<10){s.areas.push(mk(''));rAreas();$('an-'+(s.areas.length-1))?.focus();save();snap()}};
+$('prev').onclick=()=>go(s.step-1);
+$('next').onclick=()=>go(s.step+1);
+$('example').onclick=()=>{
+ const V=[[8,'Cenamos juntos casi todos los días; me falta más tiempo de calidad los fines de semana.'],[7,'Disfruto mi rol; quiero más visibilidad en proyectos estratégicos.'],[4,'Duermo poco y hace meses que no hago deporte con regularidad.'],[6,'Ordenado, aunque sin un plan de ahorro claro.'],[5,'Leo, pero no he hecho ninguna formación este año.'],[7,'Buena relación; hablamos menos de lo que nos gustaría.'],[8,'Me siento con energía y optimismo la mayor parte del tiempo.'],[3,'Veo poco a mis amistades desde el último cambio de trabajo.']];
+ s.areas=DEF.map((n,i)=>Object.assign(mk(n),{v:V[i][0],why:V[i][1]}));
+ Object.assign(s.areas[2],{p:true,t:7,know:'Hago deporte tres veces por semana y duermo siete horas la mayoría de las noches.',act:'Salir a caminar 30 minutos dos días por semana.',when:'Martes y jueves a las 7:30',planb:'Si llueve, 20 minutos de bicicleta estática en casa.'});
+ Object.assign(s.areas[7],{p:true,t:6,know:'Quedo con alguna amistad al menos dos veces al mes.',act:'Proponer una comida a dos amigos este mes.',when:'Enviar el mensaje este viernes',planb:'Si no encaja, una llamada larga.'});
+ s.date='dentro de 12 meses (ejemplo ilustrativo)';s.who='Mi pareja';
+ fill();go(s.step);save();snap();
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());$('msg').textContent='Rueda copiada.'}catch(e){$('msg').textContent='No se ha podido copiar en esta vista.'}};
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){s=blank();b.dataset.c='';b.textContent='Empezar una rueda nueva';fill();go(0);snap()}else{b.dataset.c='1';b.textContent='Pulsa otra vez para borrar esta rueda'}};
+const today=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+function report(){return `<h2 style="font-size:30px">Mi rueda de la vida</h2><p class="lead">${today()}${s.date?' · Horizonte: '+esc(s.date):''}</p><div class="two"><div><svg class="wheel" viewBox="-290 -225 580 450">${wheelSVG(true)}</svg><div class="legend"><span><i></i>Hoy</span><span><i class="t"></i>Objetivo</span></div></div><div class="side"><h3>Lo que muestra mi rueda</h3><ul>${diagItems().map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div></div><h3 style="margin-top:24px">Mi plan</h3><table class="sum">${sumRows()}</table>${s.who?'<p>Me acompaña: '+esc(s.who)+'</p>':''}${s.coach?.q?.length?'<div class="side" style="margin-top:18px"><h3>Preguntas para seguir reflexionando</h3>'+(s.coach.obs?'<p class="obs">'+esc(s.coach.obs)+'</p>':'')+'<ol>'+s.coach.q.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':''}<p style="font-size:13px;color:#5a6680;margin-top:24px">Inspirada en la Wheel of Life® de Paul J. Meyer (Success Motivation Institute). Herramienta: Mauro Delgado, Executive Coach PCC · ICF · www.mauro-delgado.com</p>`}
+$('dl').onclick=async()=>{
+ const m=$('msg');
+ if(!inClaude){$('print').innerHTML=report();m.textContent='';try{window.print()}catch(e){m.textContent='Usa la opción Imprimir de tu navegador y elige “Guardar como PDF”.'}return}
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+ const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi rueda de la vida</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{padding:28px;max-width:1040px;margin:auto}#print{display:none}@media print{body{padding:0}}</style></head><body>${report()}<script>addEventListener('load',()=>setTimeout(()=>{try{print()}catch(e){}},600))<\/script></body></html>`;
+ const blob=new Blob([html],{type:'text/html'});
+ let d=null;try{d=await window.claude.use('downloads')}catch(e){}
+ if(!d){m.textContent='Desde esta vista no se puede descargar. Abre la herramienta desde www.mauro-delgado.com para guardarla en PDF, o usa “Copiar como texto”.';return}
+ try{await d.save({filename:'Mi rueda de la vida.html',data:blob});m.textContent='Descargado. Al abrir el archivo se abrirá la opción de imprimir, donde puedes elegir “Guardar como PDF”.'}catch(e){m.textContent='No se ha completado la descarga.'}
+};
+
+/* boot */
+const h=window.claude?.hot;
+if(h?.snapshot)snap=()=>h.snapshot(()=>s);
+function start(d){
+ let st=d&&Array.isArray(d.areas)?d:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ if(st&&Array.isArray(st.areas)&&st.areas.length){s=Object.assign(blank(),st,{areas:st.areas.map(a=>Object.assign(mk(''),a)),coach:st.coach&&st.coach.q?st.coach:null});if(s.step>LAST)s.step=LAST}
+ fill();go(s.step||0);snap();
+}
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>

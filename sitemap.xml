@@ -434,7 +434,19 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/recursos/brujula-de-polaridades.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mauro-delgado.com/es/recursos/rueda-de-la-vida.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mauro-delgado.com/es/recursos/test-de-mindset.html</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

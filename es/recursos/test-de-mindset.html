@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test de mindset — Mauro Delgado, PCC</title>
+<link rel="icon" href="/assets/img/logo_mauro_delgado_icono_circular.svg">
+<meta name="claude:search" content="Herramienta de autorreflexión en español sobre mentalidad fija y mentalidad de crecimiento: 18 afirmaciones sobre seis situaciones (retos, esfuerzo, progreso, errores, feedback y el éxito de otros), un perfil visual por situación, un ejercicio para reconocer tu disparador y un plan con un primer paso. Termina con preguntas de coach. Inspirada en el trabajo de Carol Dweck y en The Growth Mindset Workbook de Elaine Elliott-Moskwa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1829);--ink:light-dark(#1B2D4F,#e9edf4);--mute:light-dark(#5a6680,#a3aec2);--navy:light-dark(#1B2D4F,#8fa8d6);--gold:#C4922A;--line:light-dark(#dde2ea,#243453);--soft:light-dark(#f4f6f9,#15223a);--goldsoft:light-dark(#fbf4e6,#2a2414);--navysoft:light-dark(#eaeef5,#18284a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+textarea,input[type=text],select{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+textarea::placeholder,input::placeholder{color:var(--mute);opacity:.75}
+textarea:focus,input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Barra de la web: logo y vuelta a Recursos -->
+<style>
+.md-topbar{background:#fff;border-bottom:1px solid #dde2ea}
+.md-topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:8px}
+.md-topbar img{display:block;height:34px;width:auto}
+.md-topbar a.back{color:#1B2D4F;font:600 14px/1.2 Inter,system-ui,sans-serif;text-decoration:none;padding:10px 0;min-height:44px;display:flex;align-items:center}
+.md-topbar a.back:hover,.md-topbar a.back:focus-visible{color:#C4922A;text-decoration:underline}
+</style>
+<div class="md-topbar"><div class="wrap">
+ <a href="/es/" aria-label="Mauro Delgado, inicio"><img src="/assets/img/logo_mauro_delgado_horizontal.svg" alt="Mauro Delgado"></a>
+ <a class="back" href="/es/recursos.html#herramientas">← Volver a Recursos</a>
+</div></div>
+
+<style>
+header{background:#1B2D4F;color:#fff}
+header .wrap{display:flex;gap:18px;align-items:center;padding-block:20px;flex-wrap:wrap}
+header svg{width:76px;flex:none}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800}
+header p{margin:6px 0 0;color:#cdd6e6;max-width:62ch}
+header .credit{font-size:13px;color:#e8c983;margin-top:6px}
+</style>
+<header>
+ <div class="wrap">
+  <svg viewBox="0 0 160 100" aria-hidden="true"><path d="M12 84 C60 84 78 60 96 40 S130 16 146 14" fill="none" stroke="#C4922A" stroke-width="8" stroke-linecap="round"/><path d="M128 8 L148 13 L138 31" fill="none" stroke="#C4922A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="84" r="7" fill="#C4922A"/></svg>
+  <div>
+   <h1>Test de mindset</h1>
+   <p>Descubre en qué situaciones aparece tu mentalidad de crecimiento y en cuáles tu mentalidad fija, y elige un primer paso para seguir creciendo.</p>
+   <p class="credit">Inspirado en el trabajo de Carol S. Dweck y en The Growth Mindset Workbook, de Elaine Elliott-Moskwa.</p>
+  </div>
+ </div>
+</header>
+
+<style>
+nav.steps{border-bottom:1px solid var(--line);background:var(--soft);position:sticky;top:0;z-index:5}
+nav.steps .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:10px}
+nav.steps button{flex:none;border:0;background:none;padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;color:var(--mute);min-height:40px}
+nav.steps button b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);font-size:12px;margin-right:6px}
+nav.steps button.on{background:#1B2D4F;color:#fff}
+nav.steps button.on b{background:var(--gold);color:#1B2D4F}
+nav.steps button.done b{background:var(--gold);color:#fff}
+</style>
+<nav class="steps" aria-label="Pasos"><div class="wrap" id="nav"></div></nav>
+
+<style>
+main{padding-block:28px 56px}
+.panel{display:none}.panel.on{display:block}
+.panel h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:10px}
+.lead{color:var(--mute);max-width:64ch;margin:0 0 22px}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.hint{font-size:14px;color:var(--mute);margin:-2px 0 8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 24px}
+@media(max-width:640px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo div{border-radius:14px;padding:16px 18px}
+.duo h3{font-size:18px;margin-bottom:6px}
+.duo .f{background:var(--navysoft)}.duo .g{background:var(--goldsoft)}
+.duo p{margin:0;font-size:15px}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.btn.pri{background:#1B2D4F;color:#fff;border-color:#1B2D4F}
+.link{border:0;background:none;color:var(--gold);font-weight:600;cursor:pointer;padding:8px 0;min-height:44px;text-decoration:underline}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.q.ok{border-color:var(--gold)}
+.q p{margin:0 0 10px;font-weight:500}
+.q p b{color:var(--mute);font-weight:600;margin-right:6px}
+.opts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;min-height:44px;font-size:14px;line-height:1.2}
+.opts label:has(input:checked){border-color:var(--gold);background:var(--goldsoft)}
+.opts input{accent-color:#C4922A;flex:none}
+.prog{position:sticky;top:60px;z-index:4;background:var(--bg);padding:8px 0 12px;font-size:14px;color:var(--mute)}
+.prog .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--gold);width:0}
+.note{font-size:14px;color:var(--mute)}
+</style>
+<main class="wrap">
+
+<section class="panel" data-step="0">
+ <h2>Antes de empezar</h2>
+ <p class="lead">Carol Dweck describe dos formas de mirar nuestras capacidades. Nadie tiene una sola: todos somos una mezcla, y la mezcla cambia según la situación. Este test te ayuda a ver dónde aparece cada una en tu caso.</p>
+ <div class="duo">
+  <div class="f"><h3>Mentalidad fija</h3><p>La creencia de que el talento y la inteligencia son algo que tienes o no tienes. Lleva a proteger lo conseguido y a demostrar valía.</p></div>
+  <div class="g"><h3>Mentalidad de crecimiento</h3><p>La creencia de que las capacidades se desarrollan con esfuerzo, buenas estrategias y la ayuda de otros. Lleva a buscar aprendizaje.</p></div>
+ </div>
+ <p class="lead">Una nota para personas con una trayectoria de éxito: cuanto más has logrado, más hay que proteger, y más fácil es que la mentalidad fija aparezca sin hacer ruido. Verlo es el primer paso para ir más lejos.</p>
+ <div class="field" style="max-width:520px"><label for="ctx">¿En qué parte de tu vida vas a pensar al responder?</label><select id="ctx" data-k="ctx"><option>Mi vida profesional</option><option>Mi vida personal</option><option>Las dos</option></select></div>
+ <p class="note">Son 18 afirmaciones y unos 5 minutos. Responde por cómo actúas de verdad, no por cómo te gustaría actuar.</p>
+</section>
+
+<section class="panel" data-step="1">
+ <h2>El cuestionario</h2>
+ <p class="lead">¿Hasta qué punto te describe cada afirmación? Piensa en los últimos meses.</p>
+ <div class="prog" aria-live="polite"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div>
+ <div id="items"></div>
+</section>
+
+<style>
+.prof{display:grid;gap:4px}
+.pr{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 46px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:640px){.pr{grid-template-columns:minmax(0,1fr) 46px}.pr .track{grid-column:1/-1;grid-row:2}}
+.pr strong{font-weight:600}
+.track{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--navysoft),var(--goldsoft));border:1px solid var(--line)}
+.track i{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--gold)}
+.pr output{font:800 20px Manrope,sans-serif;color:var(--gold);text-align:right}
+.ends{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 46px;gap:14px;font-size:13px;color:var(--mute)}
+.ends span{display:flex;justify-content:space-between}
+@media(max-width:640px){.ends{grid-template-columns:minmax(0,1fr)}.ends b{display:none}}
+.big{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin:4px 0 22px}
+.big strong{font:800 clamp(40px,6vw,56px)/1 Manrope,sans-serif;color:var(--gold)}
+.big span{color:var(--mute);max-width:52ch}
+.sit{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:14px}
+.sit h3{font-size:19px;margin-bottom:4px}
+.sit .tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:8px;background:var(--soft)}
+.sit p{margin:0 0 6px}
+.sit .sq{color:var(--navy);font-weight:600}
+</style>
+<section class="panel" data-step="2">
+ <h2>Tu perfil</h2>
+ <p class="lead">Así se reparte hoy tu mezcla en cada situación. A la izquierda, donde tiende a aparecer la mentalidad fija; a la derecha, la de crecimiento. Es una foto del momento, no una etiqueta.</p>
+ <div class="big"><strong id="tot"></strong><span id="totx"></span></div>
+ <div class="ends"><b></b><span><em>Tiende a fija</em><em>Tiende a crecimiento</em></span><b></b></div>
+ <div class="prof" id="prof"></div>
+ <p class="note" id="incomplete"></p>
+ <div id="sits"></div>
+</section>
+
+<section class="panel" data-step="3">
+ <h2>Tu disparador</h2>
+ <p class="lead">Dweck propone dejar de luchar contra la mentalidad fija y aprender a reconocerla: ¿qué la despierta?, ¿cómo suena?, e incluso ponerle nombre. Elige una situación y obsérvala con curiosidad.</p>
+ <div class="field" style="max-width:520px"><label for="trig">La situación que quiero mirar</label><select id="trig" data-k="trig"></select></div>
+ <div class="field"><label for="moment">Recuerda un momento reciente en esa situación. ¿Qué pasó?</label><textarea id="moment" data-k="moment" rows="3"></textarea></div>
+ <div class="two">
+  <div class="field"><label for="thought">¿Qué pensaste?</label><textarea id="thought" data-k="thought" rows="3" placeholder="La voz que apareció, con sus palabras"></textarea></div>
+  <div class="field"><label for="feel">¿Qué sentiste y qué hiciste?</label><textarea id="feel" data-k="feel" rows="3"></textarea></div>
+ </div>
+ <div class="field"><label for="persona">Si esa voz fuera un personaje, ¿qué nombre le pondrías?</label><p class="hint">Ponerle nombre ayuda a reconocerla cuando aparece y a hablar con ella en lugar de obedecerla.</p><input type="text" id="persona" data-k="persona" placeholder="p. ej. El Perfeccionista, La Jueza"></div>
+ <div class="field"><label for="coachv">¿Qué te diría ahora un coach que te aprecia y, a la vez, quiere que crezcas?</label><p class="hint">Ni crítico duro ni admirador incondicional: alguien que reconoce tus fortalezas, ve lo que puedes mejorar y te propone un camino.</p><textarea id="coachv" data-k="coachv" rows="3"></textarea></div>
+</section>
+
+<section class="panel" data-step="4">
+ <h2>Tu plan de crecimiento</h2>
+ <p class="lead">Un objetivo que te ilusione y te dé un poco de vértigo, y un primer paso lo bastante pequeño para darlo esta semana.</p>
+ <div class="field"><label for="goal">Mi objetivo de crecimiento</label><p class="hint">Algo que te importa y en lo que estirarte te daría satisfacción, aunque al pensarlo aparezca algo de miedo a no estar a la altura.</p><textarea id="goal" data-k="goal" rows="2"></textarea></div>
+ <div class="field"><label for="step1">Mi primer paso pequeño</label><p class="hint">Visualízalo. Debe incomodarte un poco, no paralizarte.</p><textarea id="step1" data-k="step1" rows="2"></textarea></div>
+ <div class="field"><label for="even">Lo daré aunque sienta…</label><textarea id="even" data-k="even" rows="2" placeholder="Lo que te incomoda de dar ese paso"></textarea></div>
+ <div class="two">
+  <div class="field"><label for="when">Cuándo, en mi agenda</label><input type="text" id="when" data-k="when"></div>
+  <div class="field"><label for="fb">A quién pediré feedback sincero</label><input type="text" id="fb" data-k="fb"></div>
+ </div>
+ <button class="link" type="button" id="example">Ver un ejemplo de disparador y plan</button>
+</section>
+
+<style>
+.block{margin-top:30px}
+.block h3{font-size:22px;margin-bottom:8px}
+.side{background:var(--soft);border-radius:14px;padding:20px}
+.side ul,.side ol{margin:0;padding-left:20px}.side li{margin-bottom:10px}
+.kv{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:8px 16px;margin:0}
+.kv dt{color:var(--mute);font-size:14px}.kv dd{margin:0}
+@media(max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}.kv dd{margin-bottom:8px}}
+.coachbtn{margin-top:14px;min-height:44px;border:1px solid var(--gold);background:var(--goldsoft);border-radius:10px;cursor:pointer;font-weight:600;padding:10px 18px}
+.obs{font-style:italic;color:var(--mute);margin:14px 0 8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.err{color:var(--mute);font-size:14px}
+</style>
+<section class="panel" data-step="5">
+ <h2>Tu resumen</h2>
+ <p class="lead">Tu perfil, tu disparador y tu primer paso, en un solo lugar para guardarlo o compartirlo con tu coach.</p>
+ <div class="prof" id="prof2"></div>
+ <div class="block side"><h3>Tu disparador y tu plan</h3><dl class="kv" id="kv"></dl></div>
+ <div class="block side">
+  <h3>Para seguir reflexionando</h3>
+  <div id="coachzone">
+   <p style="margin:0;color:var(--mute)">Un coach lee tus resultados y lo que has escrito y te devuelve una observación y unas preguntas. Sin respuestas: las respuestas son tuyas.</p>
+   <button class="coachbtn" type="button" id="coach">Pedir preguntas del coach</button>
+   <div id="coachout" aria-live="polite"></div>
+  </div>
+  <ol id="static" hidden>
+   <li>¿Qué te sorprende de tu perfil?</li>
+   <li>¿En qué situación tu mentalidad fija te ha protegido, y qué precio tiene hoy esa protección?</li>
+   <li>¿Qué haces en tu situación más alta que podrías llevar a tu situación más baja?</li>
+   <li>¿Cómo reconocerás a tu personaje la próxima vez que aparezca?</li>
+   <li>¿Qué cambiaría en tu equipo si te vieran dar tu primer paso?</li>
+  </ol>
+ </div>
+ <div class="actions">
+  <button class="btn pri" type="button" id="dl">Guardar en PDF o imprimir</button>
+  <button class="btn" type="button" id="copy">Copiar como texto</button>
+  <button class="btn" type="button" id="reset">Empezar de nuevo</button>
+ </div>
+ <p class="err" id="msg" aria-live="polite"></p>
+</section>
+
+<div class="navrow"><button class="btn" type="button" id="prev">← Anterior</button><button class="btn pri" type="button" id="next">Siguiente →</button></div>
+</main>
+
+<style>
+footer{background:#1B2D4F;color:#cdd6e6;font-size:14px}
+footer .wrap{padding-block:28px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;font-size:16px;margin-bottom:8px}
+footer a{color:#e8c983}
+footer p{margin:0 0 8px}
+</style>
+<footer><div class="wrap">
+ <div>
+  <h3>Créditos y fuentes</h3>
+  <p>Los conceptos de <strong>mentalidad fija</strong> y <strong>mentalidad de crecimiento</strong>, la idea de que todos somos una mezcla de ambas, la mentalidad de crecimiento falsa y el ejercicio de reconocer los disparadores y poner nombre a tu “personaje” de mentalidad fija son de <strong>Carol S. Dweck</strong> (Universidad de Stanford).</p>
+  <p>Las seis situaciones del perfil, el “coach compasivo pero estratégico” y el plan con primer paso, sentimiento “aunque…” y fecha en agenda se inspiran en <strong>Elaine Elliott-Moskwa</strong>, <em>The Growth Mindset Workbook</em> (New Harbinger, 2022).</p>
+  <p>Fuentes: Carol S. Dweck, <em>Mindset: The New Psychology of Success</em> · <a href="https://hbr.org/2016/01/what-having-a-growth-mindset-actually-means">What Having a “Growth Mindset” Actually Means (HBR, 2016)</a> · <a href="https://www.hachette.co.uk/titles/elaine-elliott-moskwa/the-growth-mindset-workbook/9781684038299/">The Growth Mindset Workbook (Elliott-Moskwa)</a>.</p>
+  <p>Las afirmaciones del cuestionario son originales de esta herramienta. No es un test psicométrico validado ni el cuestionario de Dweck: es una herramienta de reflexión.</p>
+ </div>
+ <div>
+  <h3>Diseño y facilitación</h3>
+  <p>Mauro Delgado<br>Executive Coach &amp; Senior Consultant · PCC · ICF</p>
+  <p><a href="https://www.mauro-delgado.com">www.mauro-delgado.com</a><br>info@mauro-delgado.com</p>
+  <p style="font-size:13px">Tus respuestas se guardan solo en este navegador.<span id="ainote"> Las preguntas del coach las genera Claude a partir de lo que escribes.</span></p>
+ </div>
+</div></footer>
+
+<style>
+#print{display:none}
+@media print{:root{color-scheme:light}body>*{display:none!important}body>#print{display:block!important}#print{padding:0;max-width:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.map .c,.side,.sit,.card,tr{break-inside:avoid}}
+</style>
+<div id="print"></div>
+
+<script>
+{
+const STEPS=['Antes de empezar','Cuestionario','Tu perfil','Tu disparador','Tu plan','Resumen'];
+const LAST=STEPS.length-1;
+const SIT=[
+ {k:'ret',n:'Retos',d:'Cuando aparece algo nuevo, difícil o en lo que aún no eres experto.',sq:'¿Qué podrías aprender si aceptas este reto, aunque no salga perfecto?'},
+ {k:'esf',n:'Esfuerzo',d:'Cuando algo te cuesta y exige tiempo y energía.',sq:'¿Qué esfuerzo es realista para esto, y qué te dice ese esfuerzo de lo que estás aprendiendo?'},
+ {k:'pro',n:'Evaluar tu progreso',d:'Cuando miras cómo vas respecto a lo que querías.',sq:'En una escala continua, ¿dónde estás hoy y cuál sería un avance realista?'},
+ {k:'err',n:'Errores y contratiempos',d:'Cuando algo sale mal o te equivocas.',sq:'¿Qué te enseña este error y qué harás distinto la próxima vez?'},
+ {k:'fbk',n:'Feedback y críticas',d:'Cuando alguien valora tu trabajo, para bien o para mal.',sq:'¿Qué información útil hay en este comentario, aunque no te guste cómo llega?'},
+ {k:'otr',n:'El éxito de otros',d:'Cuando alguien destaca en algo que tú valoras.',sq:'¿Qué ha hecho esta persona que tú podrías aprender o probar?'}];
+const ITEMS=[
+ ['ret','g','Cuando me ofrecen un proyecto en el que no tengo experiencia, me atrae más de lo que me inquieta.'],
+ ['esf','f','Si tengo que esforzarme mucho en algo, pienso que quizá no tengo talento para ello.'],
+ ['pro','f','Si no consigo un resultado excelente, siento que no ha valido la pena.'],
+ ['err','g','Después de un error, busco pronto qué puedo aprender y qué haría distinto.'],
+ ['fbk','f','Las críticas a mi trabajo me afectan como si fueran críticas a quien soy.'],
+ ['otr','g','El éxito de otras personas me inspira y me da pistas sobre cómo mejorar.'],
+ ['ret','f','Prefiero las tareas en las que sé que voy a hacerlo bien.'],
+ ['esf','g','Cuando algo me exige mucho esfuerzo, lo vivo como una señal de que estoy aprendiendo.'],
+ ['pro','g','Valoro los avances parciales aunque todavía esté lejos del objetivo.'],
+ ['err','f','Cuando cometo un error importante, me cuesta no darle vueltas a lo que dice de mí.'],
+ ['fbk','g','Busco feedback de personas que me van a decir lo que no quiero oír.'],
+ ['otr','f','Cuando alguien cercano destaca en algo que yo valoro, me cuesta alegrarme del todo.'],
+ ['ret','f','Si algo me cuesta mucho al principio, suelo pensar que no es lo mío.'],
+ ['esf','g','Me resulta fácil mostrar a otros que algo me está costando.'],
+ ['pro','g','Cuando reviso cómo lo he hecho, me fijo más en qué puedo mejorar que en demostrar que lo hago bien.'],
+ ['err','f','Prefiero que no se vean mis errores, aunque compartirlos podría ayudar a otros.'],
+ ['fbk','g','Cuando recibo una crítica, mi primera reacción es preguntar más en lugar de justificarme.'],
+ ['otr','f','Me comparo con otros sobre todo para comprobar si estoy a la altura.']];
+const SCALE=['Nada','Poco','Algo','Bastante','Totalmente'];
+const KEY='test-mindset-v1';
+const blank=()=>({step:0,ctx:'Mi vida profesional',ans:{},trig:'',moment:'',thought:'',feel:'',persona:'',coachv:'',goal:'',step1:'',even:'',when:'',fb:'',coach:null});
+let s=blank();
+const $=i=>document.getElementById(i);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inClaude=!!window.claude;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+let snap=()=>{};
+
+$('nav').innerHTML=STEPS.map((t,i)=>`<button type="button" data-go="${i}"><b>${i+1}</b>${t}</button>`).join('');
+$('items').innerHTML=ITEMS.map(([k,d,t],i)=>`<div class="q" id="q-${i}"><p><b>${i+1}.</b>${t}</p><div class="opts" role="radiogroup" aria-label="Respuesta a la afirmación ${i+1}">${SCALE.map((o,j)=>`<label><input type="radio" name="i${i}" value="${j+1}">${o}</label>`).join('')}</div></div>`).join('');
+$('trig').innerHTML=SIT.map(x=>`<option value="${x.k}">${x.n}</option>`).join('');
+
+/* scoring */
+function scores(){
+ const out={};
+ SIT.forEach(x=>{const v=ITEMS.map((it,i)=>[it,s.ans[i]]).filter(([it,a])=>it[0]===x.k&&a).map(([it,a])=>it[1]==='g'?a:6-a);out[x.k]=v.length?Math.round((v.reduce((t,y)=>t+y,0)/v.length-1)/4*100):null});
+ return out;
+}
+const done=()=>Object.keys(s.ans).length;
+const band=v=>v==null?['Sin respuestas','']:v<40?['Aquí tiende a aparecer tu mentalidad fija','f']:v<=65?['Aquí conviven las dos','m']:['Aquí tiende a aparecer tu mentalidad de crecimiento','g'];
+function profRows(){
+ const sc=scores();
+ return SIT.map(x=>{const v=sc[x.k];return `<div class="pr"><strong>${x.n}</strong><div class="track" title="${band(v)[0]}">${v==null?'':`<i style="left:${v}%"></i>`}</div><output>${v==null?'—':v}</output></div>`}).join('');
+}
+function overall(){const v=Object.values(scores()).filter(x=>x!=null);return v.length?Math.round(v.reduce((t,y)=>t+y,0)/v.length):null}
+function lowest(){const sc=scores();return SIT.filter(x=>sc[x.k]!=null).sort((a,b)=>sc[a.k]-sc[b.k])[0]?.k||SIT[0].k}
+
+function rQuiz(){
+ const n=done();$('pt').textContent=`Has respondido ${n} de ${ITEMS.length}`;$('pb').style.width=(n/ITEMS.length*100)+'%';
+ ITEMS.forEach((it,i)=>$('q-'+i).classList.toggle('ok',!!s.ans[i]));
+}
+function rProfile(){
+ const o=overall(),sc=scores();
+ $('prof').innerHTML=profRows();
+ $('tot').textContent=o==null?'—':o;
+ $('totx').textContent=o==null?'Responde el cuestionario para ver tu perfil.':'es tu índice global sobre 100. Lo más útil no es este número, sino las diferencias entre situaciones: ahí está tu margen para crecer.';
+ const n=done();$('incomplete').textContent=n<ITEMS.length?`Has respondido ${n} de ${ITEMS.length} afirmaciones. Tu perfil será más fiel si respondes todas.`:'';
+ const vals=SIT.map(x=>sc[x.k]).filter(v=>v!=null),mx=Math.max(...vals),mn=Math.min(...vals);
+ $('sits').innerHTML=vals.length?SIT.filter(x=>sc[x.k]!=null).sort((a,b)=>sc[a.k]-sc[b.k]).map(x=>{const v=sc[x.k],[t]=band(v);
+  const extra=v===mx&&v>65?'Es tu punto fuerte. ¿Qué haces aquí que podrías llevar a otras situaciones?':v===mn&&v<40?'Es habitual que aquí actúe la parte de ti que quiere proteger lo conseguido. No es un defecto: es una pista de dónde está tu siguiente nivel.':'';
+  return `<div class="sit"><span class="tag">${t}</span><h3>${x.n} · ${v}</h3><p>${x.d}</p>${extra?'<p>'+extra+'</p>':''}<p class="sq">Pregunta para el cambio: ${x.sq}</p></div>`}).join(''):'';
+ if(!s.trig)s.trig=lowest();
+}
+function kvRows(){
+ const t=SIT.find(x=>x.k===s.trig)||SIT[0];
+ const R=[['Situación que miro',t.n],['Un momento reciente',s.moment],['Lo que pensé',s.thought],['Lo que sentí e hice',s.feel],['El nombre de mi personaje',s.persona],['Lo que me diría mi coach',s.coachv],['Mi objetivo de crecimiento',s.goal],['Mi primer paso',s.step1],['Lo daré aunque sienta',s.even],['Cuándo',s.when],['A quién pediré feedback',s.fb]];
+ return R.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)||'<span class="note">Pendiente</span>'}</dd>`).join('');
+}
+function rFinal(){$('prof2').innerHTML='<div class="ends"><b></b><span><em>Tiende a fija</em><em>Tiende a crecimiento</em></span><b></b></div>'+profRows();$('kv').innerHTML=kvRows()}
+const RENDER=[()=>{},rQuiz,rProfile,()=>{if(!s.trig)s.trig=lowest();$('trig').value=s.trig},()=>{},rFinal];
+
+function asText(){
+ const sc=scores(),t=SIT.find(x=>x.k===s.trig)||SIT[0];
+ return `TEST DE MINDSET\nContexto: ${s.ctx}\nÍndice global: ${overall()??'—'}/100 (${done()} de ${ITEMS.length} respuestas)\n\nPerfil por situación (0 = tiende a fija, 100 = tiende a crecimiento):\n${SIT.map(x=>'- '+x.n+': '+(sc[x.k]??'—')).join('\n')}\n\nMi disparador: ${t.n}\nUn momento reciente: ${s.moment||'(pendiente)'}\nLo que pensé: ${s.thought||'(pendiente)'}\nLo que sentí e hice: ${s.feel||'(pendiente)'}\nMi personaje: ${s.persona||'(pendiente)'}\nLo que me diría mi coach: ${s.coachv||'(pendiente)'}\n\nMi objetivo de crecimiento: ${s.goal||'(pendiente)'}\nPrimer paso: ${s.step1||'(pendiente)'}\nAunque sienta: ${s.even||'(pendiente)'}\nCuándo: ${s.when||'(pendiente)'}\nFeedback de: ${s.fb||'(pendiente)'}\n\nInspirado en Carol S. Dweck y en The Growth Mindset Workbook, de Elaine Elliott-Moskwa. Herramienta: Mauro Delgado · www.mauro-delgado.com`;
+}
+
+function fill(){
+ document.querySelectorAll('[data-k]').forEach(e=>{e.value=s[e.dataset.k]||(e.tagName==='SELECT'?e.options[0].value:'')});
+ ITEMS.forEach((it,i)=>document.querySelectorAll(`input[name=i${i}]`).forEach(r=>r.checked=+r.value===s.ans[i]));
+ renderCoach();
+}
+function go(n){
+ s.step=Math.max(0,Math.min(LAST,n|0));
+ RENDER[s.step]();
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',+p.dataset.step===s.step));
+ document.querySelectorAll('[data-go]').forEach(b=>{const i=+b.dataset.go;b.classList.toggle('on',i===s.step);b.classList.toggle('done',i<s.step)});
+ $('prev').style.visibility=s.step?'visible':'hidden';
+ $('next').style.display=s.step===LAST?'none':'';
+ $('next').textContent=s.step===0?'Empezar →':s.step===1?'Ver mi perfil →':s.step===LAST-1?'Ver mi resumen →':'Siguiente →';
+ document.querySelector('[data-go="'+s.step+'"]')?.scrollIntoView({block:'nearest',inline:'center'});
+ window.scrollTo({top:0});
+ save();
+}
+
+/* coach */
+function prompt(){
+ return `Actúas como un coach ejecutivo certificado PCC por la ICF. Una persona acaba de completar, de forma individual, una herramienta de reflexión sobre mentalidad fija y mentalidad de crecimiento (Carol Dweck), con un perfil por seis situaciones (inspiradas en The Growth Mindset Workbook de Elaine Elliott-Moskwa), un ejercicio sobre su disparador y un plan con un primer paso.
+
+Tu único papel es facilitar su reflexión. Reglas estrictas:
+- NUNCA propongas objetivos, pasos, interpretaciones cerradas ni soluciones. No des consejos ni ejemplos. Las respuestas son de la persona.
+- Recuerda que todos somos una mezcla de ambas mentalidades: no etiquetes a la persona.
+- Primero, una observación breve, neutral y apreciativa sobre lo que notas: las diferencias entre situaciones, la coherencia entre su perfil, su disparador y su plan, ideas vagas o huecos. Sin juicios ni tono de enseñanza.
+- Después, de 3 a 4 preguntas poderosas: abiertas, cortas, centradas en la persona, que la lleven a mirar donde aún no ha mirado.
+- Español claro y cálido, en segunda persona del singular (tú).
+
+Sus resultados:
+"""
+${asText()}
+"""
+
+Responde SOLO con JSON válido, sin texto adicional: {"observacion":"...","preguntas":["...","..."]}`;
+}
+function renderCoach(){
+ const o=$('coachout');o.textContent='';const c=s.coach;if(!c)return;
+ if(c.obs){const p=document.createElement('p');p.className='obs';p.textContent=c.obs;o.append(p)}
+ if(c.q?.length){const ol=document.createElement('ol');c.q.forEach(x=>{const li=document.createElement('li');li.textContent=x;ol.append(li)});o.append(ol)}
+}
+let samp=null;
+function noCoach(){$('coachzone').hidden=true;$('static').hidden=false;$('ainote').hidden=true}
+if(!inClaude)noCoach();
+else (async()=>{try{samp=await window.claude.use('sample')}catch(e){}if(!samp)noCoach()})();
+$('coach').onclick=async()=>{
+ const btn=$('coach'),o=$('coachout');if(!samp){noCoach();return}
+ btn.disabled=true;const old=btn.textContent;btn.textContent='El coach está leyendo tus resultados…';
+ try{
+  const r=await samp(prompt(),{cache:false});
+  let t=r.text.trim(),j;
+  try{j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1))}catch(e){j={observacion:'',preguntas:[t]}}
+  s.coach={obs:String(j.observacion||''),q:(j.preguntas||[]).map(String).slice(0,5)};
+  renderCoach();save();snap();
+ }catch(e){if(e?.code==='not_granted')noCoach();else o.textContent=e?.code==='rate_limited'?'Has hecho muchas consultas seguidas. Inténtalo de nuevo en un rato.':'No ha sido posible obtener las preguntas ahora. Inténtalo de nuevo más tarde.'}
+ btn.disabled=false;btn.textContent=old;
+};
+
+/* events */
+document.addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.k)s[t.dataset.k]=t.value;
+ else if(t.type==='radio'&&t.name[0]==='i'){s.ans[+t.name.slice(1)]=+t.value;rQuiz()}
+ save();snap();
+});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&e.target.dataset.k){s[e.target.dataset.k]=e.target.value;save();snap()}});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+$('prev').onclick=()=>go(s.step-1);
+$('next').onclick=()=>go(s.step+1);
+$('example').onclick=()=>{Object.assign(s,{trig:'fbk',moment:'En la revisión del trimestre, un colega cuestionó delante del comité la previsión de mi área (ejemplo ilustrativo).',thought:'“Están poniendo en duda mi criterio. Tengo que demostrar que tenía razón.”',feel:'Me tensé, defendí los números con datos y no pregunté qué veía él.',persona:'El Abogado Defensor',coachv:'Tu rigor es una de tus fortalezas y por eso te respetan. ¿Y si esta vez lo usaras para entender su punto antes de defender el tuyo?',goal:'Convertir el feedback del comité en información para mejorar mis previsiones.',step1:'Pedirle a ese colega 20 minutos para entender qué datos le hicieron dudar.',even:'Aunque sienta que estoy admitiendo que me equivoqué.',when:'Este jueves, después de la reunión de equipo',fb:'Mi colega del comité y mi responsable'});fill();go(s.step);save();snap()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(asText());$('msg').textContent='Resultados copiados.'}catch(e){$('msg').textContent='No se ha podido copiar en esta vista.'}};
+$('reset').onclick=()=>{const b=$('reset');if(b.dataset.c){s=blank();b.dataset.c='';b.textContent='Empezar de nuevo';fill();go(0);snap()}else{b.dataset.c='1';b.textContent='Pulsa otra vez para borrar tus respuestas'}};
+const today=()=>new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+function report(){return `<h2 style="font-size:30px">Mi test de mindset</h2><p class="lead">${today()} · ${esc(s.ctx)} · índice global ${overall()??'—'}/100</p><div class="ends"><b></b><span><em>Tiende a fija</em><em>Tiende a crecimiento</em></span><b></b></div><div class="prof">${profRows()}</div><div class="side" style="margin-top:22px"><h3>Mi disparador y mi plan</h3><dl class="kv">${kvRows()}</dl></div>${s.coach?.q?.length?'<div class="side" style="margin-top:18px"><h3>Preguntas para seguir reflexionando</h3>'+(s.coach.obs?'<p class="obs">'+esc(s.coach.obs)+'</p>':'')+'<ol>'+s.coach.q.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></div>':''}<p style="font-size:13px;color:#5a6680;margin-top:24px">Inspirado en Carol S. Dweck y en The Growth Mindset Workbook, de Elaine Elliott-Moskwa. Herramienta de reflexión, no un test validado. Mauro Delgado, Executive Coach PCC · ICF · www.mauro-delgado.com</p>`}
+$('dl').onclick=async()=>{
+ const m=$('msg');
+ if(!inClaude){$('print').innerHTML=report();m.textContent='';try{window.print()}catch(e){m.textContent='Usa la opción Imprimir de tu navegador y elige “Guardar como PDF”.'}return}
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n');
+ const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mi test de mindset</title><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>${css}:root{color-scheme:light}body{padding:28px;max-width:1040px;margin:auto}#print{display:none}@media print{body{padding:0}}</style></head><body>${report()}<script>addEventListener('load',()=>setTimeout(()=>{try{print()}catch(e){}},600))<\/script></body></html>`;
+ const blob=new Blob([html],{type:'text/html'});
+ let d=null;try{d=await window.claude.use('downloads')}catch(e){}
+ if(!d){m.textContent='Desde esta vista no se puede descargar. Abre la herramienta desde www.mauro-delgado.com para guardarla en PDF, o usa “Copiar como texto”.';return}
+ try{await d.save({filename:'Mi test de mindset.html',data:blob});m.textContent='Descargado. Al abrir el archivo se abrirá la opción de imprimir, donde puedes elegir “Guardar como PDF”.'}catch(e){m.textContent='No se ha completado la descarga.'}
+};
+
+/* boot */
+const h=window.claude?.hot;
+if(h?.snapshot)snap=()=>h.snapshot(()=>s);
+function start(d){
+ let st=d&&d.ans?d:null;
+ if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+ if(st){s=Object.assign(blank(),st,{ans:st.ans||{},coach:st.coach&&st.coach.q?st.coach:null});if(s.step>LAST)s.step=LAST}
+ fill();go(s.step||0);snap();
+}
+h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
