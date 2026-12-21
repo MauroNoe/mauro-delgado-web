@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mauro-delgado.com/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/"/>
@@ -11,7 +11,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/eventos.html</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/eventos.html"/>
@@ -83,7 +83,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/eventos.html</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/eventos.html"/>
@@ -137,7 +137,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/recursos.html</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/recursos.html"/>
@@ -173,7 +173,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/recursos/prioritization-and-time.html</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/recursos/prioritization-and-time.html"/>
@@ -416,7 +416,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/eventos/life-planning.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/eventos/life-planning.html"/>
@@ -425,7 +425,7 @@
   </url>
   <url>
     <loc>https://mauro-delgado.com/eventos/life-planning.html</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://mauro-delgado.com/eventos/life-planning.html"/>
@@ -449,5 +449,11 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mauro-delgado.com/es/recursos/planificar-el-ano-directivos.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
