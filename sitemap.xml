@@ -433,20 +433,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mauro-delgado.com/es/eventos/life-planning.html"/>
   </url>
   <url>
+    <loc>https://mauro-delgado.com/es/recursos/seis-necesidades-humanas.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://mauro-delgado.com/es/recursos/brujula-de-polaridades.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/recursos/rueda-de-la-vida.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mauro-delgado.com/es/recursos/test-de-mindset.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
